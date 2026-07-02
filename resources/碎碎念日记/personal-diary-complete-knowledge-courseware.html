@@ -1,0 +1,2164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Liz Diary「碎碎念日记」完整知识库：从想法、指令到落地的全流程复盘｜小白教学课件网页版</title>
+<meta name="description" content="把 Liz Diary 碎碎念日记完整知识库改造成适合小白学习的教学课件式 HTML 网页。" />
+<style>
+:root{
+  --bg:#fff7ee;
+  --paper:#fffaf6;
+  --card:#ffffff;
+  --ink:#2e2420;
+  --muted:#826f65;
+  --soft:#f3e4d6;
+  --line:#ead8ca;
+  --wine:#8f3046;
+  --wine-dark:#5c1f2e;
+  --rose:#f6dfe5;
+  --blue:#426e91;
+  --blue-soft:#e8f2f7;
+  --mint:#dfeee2;
+  --green:#59745e;
+  --gold:#c58b38;
+  --purple:#755d9a;
+  --shadow:0 28px 80px rgba(92,41,30,.16);
+  --shadow-sm:0 14px 40px rgba(92,41,30,.10);
+  --radius:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+  line-height:1.72;background:
+    radial-gradient(circle at 8% -4%, rgba(143,48,70,.20), transparent 28rem),
+    radial-gradient(circle at 92% 4%, rgba(66,110,145,.16), transparent 30rem),
+    radial-gradient(circle at 50% 40rem, rgba(197,139,56,.12), transparent 32rem),
+    linear-gradient(135deg,#fffaf3 0%,#fff2e9 45%,#f9eadf 100%);
+}
+a{color:inherit}.progress{position:fixed;left:0;top:0;height:5px;width:0;background:linear-gradient(90deg,var(--wine),var(--blue),var(--gold));z-index:5000;border-radius:0 999px 999px 0}.topbar{position:sticky;top:0;z-index:3000;border-bottom:1px solid rgba(234,216,202,.76);background:rgba(255,247,238,.78);backdrop-filter:blur(18px)}.topbar-inner{max-width:1220px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:950;color:var(--wine-dark);letter-spacing:-.02em}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,var(--wine),#d37b8b);color:white;box-shadow:0 12px 28px rgba(143,48,70,.28)}.top-actions{display:flex;align-items:center;gap:10px}.btn,button{appearance:none;border:0;border-radius:999px;background:white;color:var(--wine-dark);font-weight:900;padding:10px 16px;box-shadow:var(--shadow-sm);cursor:pointer;text-decoration:none;font-size:14px}.btn.primary,button.primary{background:var(--wine);color:white}.btn.ghost,button.ghost{background:rgba(255,255,255,.72);color:var(--blue)}.hero{max-width:1220px;margin:0 auto;padding:72px 22px 42px;display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(143,48,70,.18);background:rgba(255,255,255,.76);border-radius:999px;padding:8px 13px;color:var(--wine-dark);font-weight:900;box-shadow:var(--shadow-sm)}.eyebrow:before{content:"✦";color:var(--gold)}h1{font-size:clamp(38px,5.2vw,72px);letter-spacing:-.055em;line-height:1.05;margin:20px 0 18px;color:var(--wine-dark)}.hero-lead{font-size:18px;color:var(--muted);max-width:760px;margin:0 0 18px}.hero-lead strong{color:var(--ink)}.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.hero-cta .btn{padding:13px 18px}.metric-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}.metric{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:22px;padding:15px 16px;box-shadow:var(--shadow-sm)}.metric b{display:block;color:var(--wine);font-size:26px;line-height:1}.metric span{font-size:13px;color:var(--muted);font-weight:850}.hero-visual{display:flex;justify-content:center}.deck{position:relative;width:min(420px,92vw);height:520px}.deck-card{position:absolute;inset:0;border-radius:38px;background:linear-gradient(150deg,#fff,#fff0e4);border:1px solid rgba(255,255,255,.86);box-shadow:0 40px 100px rgba(92,41,30,.20);padding:28px;overflow:hidden}.deck-card:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-70px;top:-70px;background:rgba(143,48,70,.10)}.deck-card:nth-child(1){transform:rotate(-6deg) translate(-22px,20px);background:linear-gradient(150deg,#f7e1e7,#fff8f1)}.deck-card:nth-child(2){transform:rotate(4deg) translate(24px,-6px);background:linear-gradient(150deg,#e8f2f7,#fff8f1)}.deck-card.front{transform:none;z-index:3}.deck-title{font-size:15px;color:var(--wine);font-weight:950;text-transform:uppercase;letter-spacing:.06em}.deck h2{font-size:34px;line-height:1.08;margin:20px 0 10px;color:var(--wine-dark);letter-spacing:-.04em}.deck p{color:var(--muted);margin:0 0 18px}.mini-phone{margin-top:20px;border-radius:34px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),var(--shadow-sm);padding:18px}.phone-line{height:10px;background:#ead8ca;border-radius:999px;margin:10px 0}.phone-line.short{width:62%}.phone-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:16px}.phone-tabs span{height:52px;border-radius:18px;background:var(--blue-soft);display:grid;place-items:center;color:var(--blue);font-size:12px;font-weight:900}.phone-tabs span:first-child{background:var(--rose);color:var(--wine)}.main-wrap{max-width:1220px;margin:0 auto;padding:0 22px 86px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:24px;align-items:start}.sidebar{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:rgba(255,250,246,.82);border:1px solid rgba(234,216,202,.86);border-radius:30px;padding:18px;box-shadow:var(--shadow-sm)}.sidebar h2{margin:0 0 12px;color:var(--wine-dark);font-size:18px}.searchbox{position:relative;margin-bottom:12px}.searchbox input{width:100%;border:1px solid var(--line);background:white;border-radius:16px;padding:11px 12px;color:var(--ink);outline:none;font:inherit;font-size:14px}.nav-list{display:grid;gap:6px}.nav-list a{text-decoration:none;display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;align-items:start;border-radius:16px;padding:9px 10px;color:var(--muted);font-size:13px;line-height:1.35}.nav-list a span{font-variant-numeric:tabular-nums;color:var(--wine);font-weight:950}.nav-list a em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav-list a:hover,.nav-list a.active{background:#fff0e5;color:var(--ink)}.content{display:grid;gap:24px}.panel,.lesson-card{position:relative;background:rgba(255,250,246,.88);border:1px solid rgba(234,216,202,.88);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(22px,4vw,40px);overflow:hidden}.panel:before,.lesson-card:before{content:"";position:absolute;right:-70px;top:-90px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(143,48,70,.10),transparent 68%);pointer-events:none}.panel-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}.panel-head h2{margin:0;font-size:clamp(27px,3.6vw,44px);line-height:1.12;color:var(--wine-dark);letter-spacing:-.04em}.panel-head p{margin:0;color:var(--muted);max-width:520px}.unit-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.unit-card{border:1px solid var(--line);border-radius:24px;background:white;padding:18px;box-shadow:var(--shadow-sm);min-height:210px}.unit-card span{font-weight:950;color:var(--wine);font-size:13px}.unit-card h3{margin:10px 0 8px;font-size:18px;line-height:1.25}.unit-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.unit-card small{display:inline-flex;margin-top:14px;padding:7px 10px;border-radius:999px;background:var(--soft);color:var(--wine-dark);font-weight:900}.roadmap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.road-card{background:white;border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow-sm);min-height:160px}.road-card b{display:grid;place-items:center;width:40px;height:40px;border-radius:16px;background:var(--wine);color:white;font-size:14px;margin-bottom:14px}.road-card h3{margin:0 0 7px;font-size:17px}.road-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.practice-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.practice-card{background:linear-gradient(180deg,#fff,#fff5ed);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow-sm)}.practice-card span{font-size:13px;color:var(--blue);font-weight:950}.practice-card h3{margin:8px 0 7px;font-size:17px}.practice-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.template-card{background:white;border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:var(--shadow-sm);position:relative}.template-head span{font-size:12px;color:var(--gold);font-weight:950}.template-head h3{margin:4px 0 10px;font-size:18px;color:var(--wine-dark)}.template-card pre{margin:0 0 12px;max-height:220px;overflow:auto;border-radius:20px;padding:16px;background:#33262a;color:#fffaf0;font-size:13px;line-height:1.65}.copy-template{background:var(--blue);color:white;box-shadow:none;padding:9px 13px;font-size:13px}.lesson-topline{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:14px}.module-pill{display:inline-flex;align-items:center;border-radius:999px;background:#fff0e5;color:var(--wine-dark);padding:8px 13px;font-size:13px;font-weight:950}.backtop{text-decoration:none;color:var(--blue);font-size:13px;font-weight:950}.lesson-header{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;margin-bottom:18px}.lesson-number{width:64px;height:64px;border-radius:24px;background:var(--wine);color:white;display:grid;place-items:center;font-weight:950;font-size:20px;box-shadow:0 18px 40px rgba(143,48,70,.26)}.lesson-card h2{margin:0;color:var(--wine-dark);font-size:clamp(28px,3.7vw,48px);line-height:1.13;letter-spacing:-.045em}.teaching-note{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start;border:1px solid var(--line);background:white;border-radius:24px;padding:16px 18px;margin:0 0 26px;box-shadow:var(--shadow-sm)}.teaching-note b{color:var(--wine);font-weight:950}.teaching-note span{color:var(--muted)}.lesson-body{font-size:17px}.lesson-body h3{font-size:24px;line-height:1.25;margin:34px 0 12px;color:var(--blue);letter-spacing:-.02em}.lesson-body h3:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--blue);margin-right:10px;vertical-align:.16em}.lesson-body p{margin:13px 0}.lesson-body strong{color:var(--wine-dark)}.lesson-body blockquote{margin:20px 0;padding:20px 22px;border-radius:24px;background:linear-gradient(135deg,#fff,#fff0e5);border:1px solid var(--line);box-shadow:var(--shadow-sm);color:var(--wine-dark);font-weight:850}.lesson-body blockquote p{margin:0}.lesson-body ul,.lesson-body ol{padding-left:1.35em}.lesson-body li{margin:6px 0}.lesson-body hr{border:0;border-top:1px dashed var(--line);margin:30px 0}.lesson-body code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;background:#f4e5da;color:#6a2434;border-radius:7px;padding:.12em .38em}.lesson-body pre{position:relative;margin:22px 0;background:#33262a;color:#fffaf0;border-radius:24px;padding:20px;overflow:auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.lesson-body pre code{background:transparent;color:inherit;padding:0;border-radius:0}.code-copy{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.14);color:white;box-shadow:none;font-size:12px;padding:7px 11px}.lesson-body table{width:100%;border-collapse:separate;border-spacing:0;margin:22px 0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:white;box-shadow:var(--shadow-sm);font-size:14px}.lesson-body th,.lesson-body td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}.lesson-body th{background:#fff0e5;color:var(--wine-dark);text-align:left}.lesson-body tr:last-child td{border-bottom:0}.theme-ai .module-pill,.theme-ai .unit-card small,.unit-card.theme-ai small{background:var(--blue-soft);color:var(--blue)}.theme-ai .lesson-number{background:var(--blue)}.theme-deploy .module-pill,.theme-deploy .unit-card small,.unit-card.theme-deploy small{background:var(--mint);color:var(--green)}.theme-deploy .lesson-number{background:var(--green)}.theme-course .module-pill,.theme-course .unit-card small,.unit-card.theme-course small{background:#efe8fb;color:var(--purple)}.theme-course .lesson-number{background:var(--purple)}.floating-controls{position:fixed;right:22px;bottom:22px;z-index:2600;display:flex;gap:10px}.floating-controls button{background:var(--wine);color:white;box-shadow:0 14px 34px rgba(143,48,70,.28)}body.presenter .sidebar{display:none}body.presenter .main-wrap{grid-template-columns:1fr;max-width:1020px}body.presenter .panel{display:none}body.presenter #lesson-00{margin-top:0}body.presenter .lesson-card{min-height:74vh;display:flex;flex-direction:column;justify-content:center}body.presenter .topbar{background:rgba(255,247,238,.94)}.footer{max-width:1220px;margin:0 auto;padding:0 22px 64px}.footer-card{border:1px solid var(--line);border-radius:28px;background:rgba(255,250,246,.82);box-shadow:var(--shadow-sm);padding:22px;color:var(--muted)}.footer-card strong{color:var(--wine-dark)}
+@media (max-width:1080px){.hero{grid-template-columns:1fr}.hero-visual{order:-1}.main-wrap{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.unit-grid,.roadmap,.practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.topbar-inner{padding:12px 15px}.brand span:last-child{display:none}.top-actions .ghost:nth-child(2){display:none}.hero{padding:34px 16px 26px}.main-wrap{padding:0 16px 64px}.deck{height:440px}.deck-card{padding:22px}.deck h2{font-size:28px}.unit-grid,.roadmap,.practice-grid,.template-grid,.nav-list{grid-template-columns:1fr}.panel,.lesson-card{border-radius:24px;padding:20px}.panel-head{display:block}.lesson-header{grid-template-columns:1fr}.lesson-number{width:54px;height:54px;border-radius:20px}.teaching-note{grid-template-columns:1fr}.lesson-body{font-size:16px}.lesson-body table{display:block;overflow-x:auto;white-space:nowrap}.floating-controls{left:14px;right:14px;justify-content:space-between}.floating-controls button{flex:1}.hero-cta{display:grid}.hero-cta .btn{text-align:center}.metric b{font-size:22px}}
+@media print{.topbar,.sidebar,.floating-controls,.progress,.hero-cta,.searchbox{display:none!important}body{background:white}.hero,.main-wrap{display:block;max-width:none}.panel,.lesson-card,.metric,.unit-card,.road-card,.practice-card,.template-card{box-shadow:none;break-inside:avoid}.hero-visual{display:none}.lesson-card{page-break-before:always}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar" id="top">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-mark">L</span><span>Liz Diary 教学课件</span></a>
+    <div class="top-actions">
+      <button class="ghost" id="presenterMode" type="button">课件模式</button>
+      <button class="ghost" id="printPage" type="button">打印/导出 PDF</button>
+      <a class="btn primary" href="#start">开始学习</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">AI 产品训练营 · 案例拆解课</span>
+    <h1>Liz Diary「碎碎念日记」完整知识库：从想法、指令到落地的全流程复盘</h1>
+    <p class="hero-lead">这是一份“完整知识库版”MD 文档。 它整合了「碎碎念日记」从想法产生、需求表达、Codex 指令协作、功能开发、AI 复盘优化、云端部署、踩坑修复，到最终形成课件案例的全过程。 适合用于课程讲解、学员案例拆解、AI 产品训练营、个人 IP 产品化复盘。</p>
+    <p class="hero-lead"><strong>新版结构：</strong>先让小白看懂“怎么从一个生活念头做出产品”，再进入完整知识库。页面内置课程路线、任务卡、Prompt 模板、章节导航和课件演示模式。</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#start">进入课程</a>
+      <a class="btn ghost" href="#roadmap">看实现路线</a>
+      <a class="btn ghost" href="#templates">复制指令模板</a>
+    </div>
+    <div class="metric-row" aria-label="课程概览数据">
+      <div class="metric"><b>36</b><span>完整讲义章节</span></div>
+      <div class="metric"><b>5</b><span>教学单元</span></div>
+      <div class="metric"><b>10</b><span>小白实现步骤</span></div>
+      <div class="metric"><b>12</b><span>可复制 Prompt</span></div>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="deck">
+      <div class="deck-card"></div>
+      <div class="deck-card"></div>
+      <div class="deck-card front">
+        <div class="deck-title">Courseware Preview</div>
+        <h2>从碎碎念到 AI 小产品</h2>
+        <p>先允许表达，再轻轻整理。把真实使用反馈变成产品迭代，把踩坑变成课程资产。</p>
+        <div class="mini-phone">
+          <div class="phone-line"></div>
+          <div class="phone-line short"></div>
+          <div class="phone-line"></div>
+          <div class="phone-tabs"><span>碎碎念</span><span>待办</span><span>复盘</span><span>统计</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="main-wrap" id="start">
+  <aside class="sidebar" aria-label="课程目录">
+    <h2>课程目录</h2>
+    <div class="searchbox"><input id="navSearch" type="search" placeholder="搜索章节，比如：部署 / Prompt / 保存" /></div>
+    <nav class="nav-list"><a href="#lesson-00" data-target="lesson-00"><span>00</span><em>00. 这份文档怎么用？ </em></a><a href="#lesson-01" data-target="lesson-01"><span>01</span><em>01. 项目一句话总结 </em></a><a href="#lesson-02" data-target="lesson-02"><span>02</span><em>02. 最初的原始想法 </em></a><a href="#lesson-03" data-target="lesson-03"><span>03</span><em>03. 第一版产品计划 </em></a><a href="#lesson-04" data-target="lesson-04"><span>04</span><em>04. 第一轮视觉反馈：不要丑，要可爱 </em></a><a href="#lesson-05" data-target="lesson-05"><span>05</span><em>05. 第二轮视觉指令：移动端优先 + 参考图 </em></a><a href="#lesson-06" data-target="lesson-06"><span>06</span><em>06. 具体 UI 标注指令：改标题颜色 </em></a><a href="#lesson-07" data-target="lesson-07"><span>07</span><em>07. 产品保存焦虑：数据到底存在哪里？ </em></a><a href="#lesson-08" data-target="lesson-08"><span>08</span><em>08. 你对 AI 复盘的第一阶段需求 </em></a><a href="#lesson-09" data-target="lesson-09"><span>09</span><em>09. 待办功能：从三个板块到四个板块 </em></a><a href="#lesson-10" data-target="lesson-10"><span>10</span><em>10. 【授权信息已脱敏】与云端同步问题 </em></a><a href="#lesson-11" data-target="lesson-11"><span>11</span><em>11. AI 接入过程：OpenAI、付款、地区、AI 接口服务 </em></a><a href="#lesson-12" data-target="lesson-12"><span>12</span><em>12. 保存后输入框不清空的问题 </em></a><a href="#lesson-13" data-target="lesson-13"><span>13</span><em>13. 删除按钮需求 </em></a><a href="#lesson-14" data-target="lesson-14"><span>14</span><em>14. 待办完成后的鼓励语 </em></a><a href="#lesson-15" data-target="lesson-15"><span>15</span><em>15. 最近记录太长的问题 </em></a><a href="#lesson-16" data-target="lesson-16"><span>16</span><em>16. 统计页需求：财务、工作、卡点打分 </em></a><a href="#lesson-17" data-target="lesson-17"><span>17</span><em>17. AI 复盘显示问题 </em></a><a href="#lesson-18" data-target="lesson-18"><span>18</span><em>18. 等待进度条需求 </em></a><a href="#lesson-19" data-target="lesson-19"><span>19</span><em>19. 复盘太空、太像 AI 总结的问题 </em></a><a href="#lesson-20" data-target="lesson-20"><span>20</span><em>20. 朋友式复盘人格 </em></a><a href="#lesson-21" data-target="lesson-21"><span>21</span><em>21. 最关键的产品方向：碎碎念不是作业 </em></a><a href="#lesson-22" data-target="lesson-22"><span>22</span><em>22. “只保存，不处理”的意义 </em></a><a href="#lesson-23" data-target="lesson-23"><span>23</span><em>23. 去掉“如果只留一个很小的下一步” </em></a><a href="#lesson-24" data-target="lesson-24"><span>24</span><em>24. 部署上线与独立链接 </em></a><a href="#lesson-25" data-target="lesson-25"><span>25</span><em>25. 覆盖商业产品工具链接的严重坑 </em></a><a href="#lesson-26" data-target="lesson-26"><span>26</span><em>26. 学员数据是否丢失的问题 </em></a><a href="#lesson-27" data-target="lesson-27"><span>27</span><em>27. 所有有用指令复盘 </em></a><a href="#lesson-28" data-target="lesson-28"><span>28</span><em>28. 没那么有用的指令复盘 </em></a><a href="#lesson-29" data-target="lesson-29"><span>29</span><em>29. 指令质量总表 </em></a><a href="#lesson-30" data-target="lesson-30"><span>30</span><em>30. 这个项目做对的地方 </em></a><a href="#lesson-31" data-target="lesson-31"><span>31</span><em>31. 这个项目踩过的坑 </em></a><a href="#lesson-32" data-target="lesson-32"><span>32</span><em>32. 可以教给学员的 Codex 协作方法 </em></a><a href="#lesson-33" data-target="lesson-33"><span>33</span><em>33. 这个案例为什么能变成课件？ </em></a><a href="#lesson-34" data-target="lesson-34"><span>34</span><em>34. 可以拆成课程的章节 </em></a><a href="#lesson-35" data-target="lesson-35"><span>35</span><em>35. 最后一页总结 </em></a></nav>
+  </aside>
+  <section class="content">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>这套课怎么讲？</h2>
+        <p>把完整知识库拆成 5 个教学单元：从真实需求开始，到 Codex 协作、AI 复盘、部署避坑，再到课程化。</p>
+      </div>
+      <div class="unit-grid">
+      <article class="unit-card theme-need">
+        <span>第一单元</span>
+        <h3>从真实念头到产品需求</h3>
+        <p>小白先理解：产品不是从技术开始，而是从真实生活里的麻烦开始。</p>
+        <small>章节 00–03</small>
+      </article>
+    
+      <article class="unit-card theme-iterate">
+        <span>第二单元</span>
+        <h3>用反馈把产品改成自己想要的样子</h3>
+        <p>把“难看、不顺手、怕丢数据”翻译成功能和设计要求。</p>
+        <small>章节 04–10</small>
+      </article>
+    
+      <article class="unit-card theme-ai">
+        <span>第三单元</span>
+        <h3>AI 接入、复盘人格与体验边界</h3>
+        <p>讲清 API 安全、等待反馈、朋友式复盘，以及“碎碎念不是作业”。</p>
+        <small>章节 11–23</small>
+      </article>
+    
+      <article class="unit-card theme-deploy">
+        <span>第四单元</span>
+        <h3>上线部署与数据边界</h3>
+        <p>让学员知道：上线成功不够，还要确认站点、数据和旧项目不被误伤。</p>
+        <small>章节 24–26</small>
+      </article>
+    
+      <article class="unit-card theme-course">
+        <span>第五单元</span>
+        <h3>指令复盘、模板库与课程化</h3>
+        <p>把一路踩坑变成方法论，让这个案例可以被教、被卖、被复制。</p>
+        <small>章节 27–35</small>
+      </article>
+    </div>
+    </section>
+
+    <section class="panel" id="roadmap">
+      <div class="panel-head">
+        <h2>小白实现路线图</h2>
+        <p>适合放在开课第一页：学员先看到完整地图，后面每一节都能知道自己学到哪一步。</p>
+      </div>
+      <div class="roadmap"><div class="road-card"><b>01</b><h3>找到真实困扰</h3><p>先写自己每天反复遇到的麻烦，不要先想技术。</p></div><div class="road-card"><b>02</b><h3>写出口语需求</h3><p>用“我想做一个……”说清使用场景和对象。</p></div><div class="road-card"><b>03</b><h3>拆最小闭环</h3><p>只保留输入、保存、展示、AI 复盘四件事。</p></div><div class="road-card"><b>04</b><h3>定手机端入口</h3><p>把页面收敛成碎碎念、待办、复盘、统计。</p></div><div class="road-card"><b>05</b><h3>先做可用版本</h3><p>先能打开、能写、能存，不急着完美。</p></div><div class="road-card"><b>06</b><h3>加云端保存</h3><p>本地像草稿箱，云端像网盘，同步才安心。</p></div><div class="road-card"><b>07</b><h3>安全接入 AI</h3><p>前端不放 Key，用云端函数做中转。</p></div><div class="road-card"><b>08</b><h3>用样本调 Prompt</h3><p>拿真实碎碎念测试，加入负面示例。</p></div><div class="road-card"><b>09</b><h3>部署独立链接</h3><p>确认不会覆盖旧项目，手机能直接打开。</p></div><div class="road-card"><b>10</b><h3>沉淀成课程</h3><p>把需求、指令、坑和修复整理成可讲的方法论。</p></div></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>课堂练习任务卡</h2>
+        <p>不是只听案例，而是让学员照着做出自己的 AI 小产品。</p>
+      </div>
+      <div class="practice-grid"><div class="practice-card"><span>任务 1</span><h3>写你的原始需求</h3><p>用 5 句话写清：谁用、什么时候用、输入什么、希望 AI 帮什么、不要变成什么。</p></div><div class="practice-card"><span>任务 2</span><h3>画最小产品闭环</h3><p>用箭头画：输入 → 保存 → AI 处理 → 结果展示。只画第一版必须有的东西。</p></div><div class="practice-card"><span>任务 3</span><h3>准备一条真实样本</h3><p>不要用“测试测试”。拿一段真实碎碎念测试 AI 是否能听懂你。</p></div><div class="practice-card"><span>任务 4</span><h3>写负面示例</h3><p>列出 5 句你最不想看到的 AI 空话，告诉 AI 以后不要这样写。</p></div><div class="practice-card"><span>任务 5</span><h3>做上线检查</h3><p>检查站点、链接、数据保存、旧项目、手机访问，全部确认再发布。</p></div></div>
+    </section>
+
+    <section class="panel" id="templates">
+      <div class="panel-head">
+        <h2>Prompt 模板速查</h2>
+        <p>从文档里抽取了适合直接复制练习的指令模板。每张卡片都可以一键复制。</p>
+      </div>
+      <div class="template-grid">
+      <article class="template-card">
+        <div class="template-head"><span>Prompt 01</span><h3>可复制模板</h3></div>
+        <pre><code>我要做的是手机端工具，不是电脑后台。
+
+使用场景：
+____
+
+参考图我喜欢的地方：
+1. 色调
+2. 卡片
+3. 圆角
+4. 图标
+5. 整体气质
+
+我只需要这几个核心入口：
+1. ____
+2. ____
+3. ____</code></pre>
+        <button class="copy-template" type="button">复制这段</button>
+      </article>
+    
+      <article class="template-card">
+        <div class="template-head"><span>Prompt 02</span><h3>可复制模板</h3></div>
+        <pre><code>请只改我标注的这个元素：
+把“____”改成____颜色。
+其他元素不要动。</code></pre>
+        <button class="copy-template" type="button">复制这段</button>
+      </article>
+    
+      <article class="template-card">
+        <div class="template-head"><span>Prompt 03</span><h3>可复制模板</h3></div>
+        <pre><code>我做了____操作。
+现在页面____，让我觉得____。
+我希望改成____。</code></pre>
+        <button class="copy-template" type="button">复制这段</button>
+      </article>
+    
+      <article class="template-card">
+        <div class="template-head"><span>Prompt 04</span><h3>可复制模板</h3></div>
+        <pre><code>不要再写这些句子：
+1. ____
+2. ____
+3. ____
+
+这些话的问题是：
+____
+
+请改成：
+基于用户真实内容，写具体细节。</code></pre>
+        <button class="copy-template" type="button">复制这段</button>
+      </article>
+    
+      <article class="template-card">
+        <div class="template-head"><span>Prompt 05</span><h3>有用指令 1：明确产品目标</h3></div>
+        <pre><code>我想做一个____，它是给____用的。
+主要目的是____。
+我每天/每周会用它来____。</code></pre>
+        <button class="copy-template" type="button">复制这段</button>
+      </article>
+    
+      <article class="template-card">
+        <div class="template-head"><span>Prompt 06</span><h3>有用指令 2：列出输入内容</h3></div>
+        <pre><code>用户会输入这些内容：
+1. ____
+2. ____
+3. ____
+4. ____</code></pre>
+        <button class="copy-template" type="button">复制这段</button>
+      </article>
+    
+      <article class="template-card">
+        <div class="template-head"><span>Prompt 07</span><h3>有用指令 4：明确视觉风格不满意</h3></div>
+        <pre><code>这个版本不对，主要问题是：
+1. ____
+2. ____
+3. ____
+我希望改成____风格。</code></pre>
+        <button class="copy-template" type="button">复制这段</button>
+      </article>
+    
+      <article class="template-card">
+        <div class="template-head"><span>Prompt 08</span><h3>没那么有用 1：只说“难看”</h3></div>
+        <pre><code>难看的原因是：
+颜色____
+排版____
+字体____
+整体感觉____</code></pre>
+        <button class="copy-template" type="button">复制这段</button>
+      </article>
+    
+      <article class="template-card">
+        <div class="template-head"><span>Prompt 09</span><h3>没那么有用 2：一次性塞太多功能</h3></div>
+        <pre><code>这次只做：
+1. ____
+2. ____
+
+其他功能先不要做。</code></pre>
+        <button class="copy-template" type="button">复制这段</button>
+      </article>
+    
+      <article class="template-card">
+        <div class="template-head"><span>Prompt 10</span><h3>没那么有用 3：只说“AI 复盘失败”</h3></div>
+        <pre><code>我点击了____。
+页面显示____。
+我预期____。
+实际____。
+请按接口、保存、显示三个环节排查。</code></pre>
+        <button class="copy-template" type="button">复制这段</button>
+      </article>
+    
+      <article class="template-card">
+        <div class="template-head"><span>Prompt 11</span><h3>没那么有用 4：让 AI 直接去拿后台数据</h3></div>
+        <pre><code>我不知道这个 key 在哪里。
+请一步一步告诉我：
+打开哪里、点哪里、复制哪一段。</code></pre>
+        <button class="copy-template" type="button">复制这段</button>
+      </article>
+    
+      <article class="template-card">
+        <div class="template-head"><span>Prompt 12</span><h3>没那么有用 5：情绪强但目标不明确</h3></div>
+        <pre><code>我现在很急。
+请优先做三件事：
+1. 排查____
+2. 修复____
+3. 告诉我____</code></pre>
+        <button class="copy-template" type="button">复制这段</button>
+      </article>
+    </div>
+    </section>
+
+    
+      <article id="lesson-00" class="lesson-card theme-need" data-lesson-index="1" data-module="第一单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第一单元 · 从真实念头到产品需求</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">00</span>
+          <h2>00. 这份文档怎么用？</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>先告诉学员：这份不是项目说明书，而是一份可以拆课、复盘和销售的完整案例。</span></div>
+        <div class="lesson-body"><p>这份文档不是单纯的项目说明书。</p>
+<p>它更像是一个完整案例：</p>
+<blockquote>
+<p>一个普通人如何用很口语化的需求，和 Codex 一起把一个生活里的真实想法，做成一个可以打开、可以保存、可以 AI 复盘、可以部署上线、可以讲给学员听的产品。</p>
+</blockquote>
+<p>你可以把它拆成几类课件：</p>
+<ol>
+<li><strong>产品课</strong>：如何从真实痛点里长出产品。</li>
+<li><strong>AI 协作课</strong>：如何给 Codex 下有效指令。</li>
+<li><strong>Prompt 课</strong>：如何把 AI 从报告腔调成朋友式回应。</li>
+<li><strong>避坑课</strong>：保存、部署、数据、链接、API 这些真实坑怎么处理。</li>
+<li><strong>案例课</strong>：如何把一次产品搭建过程变成可售卖的内容资产。</li>
+</ol>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-01" class="lesson-card theme-need" data-lesson-index="2" data-module="第一单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第一单元 · 从真实念头到产品需求</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">01</span>
+          <h2>01. 项目一句话总结</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>用一句话讲清产品定位，让小白知道自己要做的不是“大系统”，而是一个有边界的小工具。</span></div>
+        <div class="lesson-body"><p>「Liz Diary｜碎碎念日记」不是普通日记本。</p>
+<p>它是一个：</p>
+<blockquote>
+<p>私人碎碎念入口 + AI 朋友式复盘 + 灵感素材库 + 状态统计 + 可继续生成内容的小工具。</p>
+</blockquote>
+<p>用户每天只需要随便写一段话。</p>
+<p>它可以是：</p>
+<ul>
+<li>今天做了什么</li>
+<li>今天有什么情绪</li>
+<li>今天花了多少钱</li>
+<li>今天工作有没有推进</li>
+<li>今天有没有焦虑</li>
+<li>今天有没有灵感</li>
+<li>今天只是想发泄</li>
+</ul>
+<p>系统会做这些事：</p>
+<ol>
+<li>保存原始碎碎念。</li>
+<li>AI 先像朋友一样接住状态。</li>
+<li>判断这条是情绪、流水账、灵感，还是内容素材。</li>
+<li>有价值时轻轻提炼。</li>
+<li>没有价值时不强行分析，只保存。</li>
+<li>可以生成朋友圈、小红书、口播方向。</li>
+<li>可以把明确的小动作加入待办。</li>
+<li>可以统计最近状态、财务、工作、卡点和高频主题。</li>
+<li>可以导出给 ChatGPT 做长期复盘。</li>
+</ol>
+<p>最核心的一句话是：</p>
+<blockquote>
+<p>碎碎念不是作业。</p>
+</blockquote>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-02" class="lesson-card theme-need" data-lesson-index="3" data-module="第一单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第一单元 · 从真实念头到产品需求</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">02</span>
+          <h2>02. 最初的原始想法</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>强调原始需求可以很口语。先说出来，比一开始说完美更重要。</span></div>
+        <div class="lesson-body"><p>最开始的需求非常朴素：</p>
+<blockquote>
+<p>我想做一个网站，把它做成 Liz 的专属成长日记。<br/>
+我每天会在这个网站里给你提供一些内容，比如：</p>
+<ol>
+<li>我今天干了什么</li>
+<li>我又成长了什么</li>
+<li>赚了多少钱</li>
+<li>分享很多我的念头<br/>
+你可以帮我把这些内容加到网站里，或者直接在网站上设一个这样的入口。</li>
+</ol>
+</blockquote>
+<p>这个原始需求很重要。</p>
+<p>它说明产品一开始不是从“技术”来的，而是从“我每天想记录自己”来的。</p>
+<p>它有几个关键词：</p>
+<ul>
+<li>专属</li>
+<li>成长日记</li>
+<li>每天</li>
+<li>做了什么</li>
+<li>成长了什么</li>
+<li>赚了多少钱</li>
+<li>很多念头</li>
+<li>方便入口</li>
+</ul>
+<p>这些关键词后来都变成了产品功能的种子。</p>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-03" class="lesson-card theme-need" data-lesson-index="4" data-module="第一单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第一单元 · 从真实念头到产品需求</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">03</span>
+          <h2>03. 第一版产品计划</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>让学员看到“计划”怎么把口语需求翻译成页面、字段、保存和 AI 复盘。</span></div>
+        <div class="lesson-body"><p>后来你给出过一个很完整的改造计划。</p>
+<p>这个计划把原本的“摄影师 AI 助手闯关系统”，改造成 Liz 的私密成长日记主站。</p>
+<p>核心计划包括：</p>
+<h3>首页与工作台</h3>
+<ul>
+<li>首页改成「Liz 的专属成长日记」。</li>
+<li>登录后进入日记工作台。</li>
+<li>工作台分成三块：<ul>
+<li>今日记录</li>
+<li>成长时间线</li>
+<li>阶段统计</li>
+</ul>
+</li>
+</ul>
+<h3>每日记录字段</h3>
+<p>默认四栏：</p>
+<ol>
+<li>今天干了什么</li>
+<li>今天成长了什么</li>
+<li>今天赚了多少钱</li>
+<li>今天的念头 / 碎碎念</li>
+</ol>
+<h3>数据结构</h3>
+<p>每条记录包含：</p>
+<ul>
+<li>id</li>
+<li>date</li>
+<li>did</li>
+<li>growth</li>
+<li>income</li>
+<li>thoughts</li>
+<li>aiReview</li>
+<li>createdAt</li>
+<li>updatedAt</li>
+</ul>
+<h3>保存机制</h3>
+<p>沿用：</p>
+<ul>
+<li>localStorage</li>
+<li>云端数据库 云端保存</li>
+<li>换设备登录后恢复</li>
+</ul>
+<h3>AI 复盘</h3>
+<p>新增 云端数据库 后端函数 作为 AI 代理。</p>
+<p>AI 返回：</p>
+<ul>
+<li>今日一句话总结</li>
+<li>3 个成长点</li>
+<li>一个值得保留的念头</li>
+<li>一个明天的小行动</li>
+<li>适合沉淀成内容的素材提示</li>
+</ul>
+<p>这份计划很像“产品需求文档”。</p>
+<p>它的优势是：</p>
+<blockquote>
+<p>功能、数据、接口、测试都写得比较清楚，Codex 能直接执行。</p>
+</blockquote>
+<p>但它后面也暴露出一个问题：</p>
+<blockquote>
+<p>这个计划太像成长系统和复盘工具，后来需要再调整成“先允许碎碎念”的产品。</p>
+</blockquote>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-04" class="lesson-card theme-iterate" data-lesson-index="5" data-module="第二单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第二单元 · 用反馈把产品改成自己想要的样子</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">04</span>
+          <h2>04. 第一轮视觉反馈：不要丑，要可爱</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>重点讲：直接说不好看没有错，但后面要补充颜色、场景和参考方向。</span></div>
+        <div class="lesson-body"><p>第一版做出来后，你很快给了很直接的反馈：</p>
+<blockquote>
+<p>哎呀，好难看呀！<br/>
+我不想要这样子的设计。<br/>
+我想要可爱、小女生一点，然后 UI 设计感强一点的。<br/>
+排版我觉得太丑了。</p>
+</blockquote>
+<p>这条指令虽然情绪很直接，但非常有价值。</p>
+<p>它让项目从“功能能用”进入“产品有气质”阶段。</p>
+<p>如果没有这条反馈，网站可能会一直停留在普通后台风。</p>
+<h3>这条指令真正有用的地方</h3>
+<p>它明确告诉 Codex：</p>
+<ul>
+<li>当前风格方向错了。</li>
+<li>不要继续微调旧设计。</li>
+<li>需要重新做视觉定位。</li>
+<li>产品应该更可爱、更女生、更有设计感。</li>
+</ul>
+<h3>不足之处</h3>
+<p>“难看”本身不够具体。</p>
+<p>更好的表达可以是：</p>
+<pre><code class="language-text">这个设计我不喜欢，原因是：
+1. 太像电脑后台，不像手机小工具。
+2. 颜色太沉，不够可爱。
+3. 标题和卡片排版太挤。
+4. 我想要米白背景、酒红标题、蓝色辅助卡片。
+5. 整体感觉要像私人小日记，不要像 SaaS 系统。
+</code></pre>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-05" class="lesson-card theme-iterate" data-lesson-index="6" data-module="第二单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第二单元 · 用反馈把产品改成自己想要的样子</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">05</span>
+          <h2>05. 第二轮视觉指令：移动端优先 + 参考图</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>这里要反复强调 mobile first，因为真实使用场景决定了产品形态。</span></div>
+        <div class="lesson-body"><p>你后来明确说：</p>
+<blockquote>
+<p>我要手机版本的，不要电脑版本的，我要在手机上使用。<br/>
+帮我参考一下这种 UI 设计和排版。<br/>
+我只需要几个入口：</p>
+<ol>
+<li>每天的碎碎念</li>
+<li>AI 帮我复盘</li>
+<li>统计页面</li>
+</ol>
+</blockquote>
+<p>你还提供了参考图。</p>
+<p>这是一条非常高质量的指令。</p>
+<p>因为它同时包含：</p>
+<ul>
+<li>使用设备：手机</li>
+<li>不要什么：不要电脑版本</li>
+<li>参考风格：图片</li>
+<li>核心入口：只要几个</li>
+<li>使用场景：自己日常使用</li>
+</ul>
+<h3>这条指令推动的变化</h3>
+<p>产品从“网页”变成了“手机小 App 感”。</p>
+<p>具体变化包括：</p>
+<ul>
+<li>手机宽度布局</li>
+<li>米白背景</li>
+<li>酒红标题</li>
+<li>蓝色辅助卡片</li>
+<li>底部导航</li>
+<li>卡片圆角</li>
+<li>更像私人灵感工作台</li>
+</ul>
+<h3>可复制模板</h3>
+<pre><code class="language-text">我要做的是手机端工具，不是电脑后台。
+
+使用场景：
+____
+
+参考图我喜欢的地方：
+1. 色调
+2. 卡片
+3. 圆角
+4. 图标
+5. 整体气质
+
+我只需要这几个核心入口：
+1. ____
+2. ____
+3. ____
+</code></pre>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-06" class="lesson-card theme-iterate" data-lesson-index="7" data-module="第二单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第二单元 · 用反馈把产品改成自己想要的样子</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">06</span>
+          <h2>06. 具体 UI 标注指令：改标题颜色</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>教小白做小范围 UI 微调：只改标注元素，其他不动。</span></div>
+        <div class="lesson-body"><p>你曾经在浏览器里直接标注：</p>
+<blockquote>
+<p>“每天的碎碎念”变成蓝色字体<br/>
+“最近记录”变成蓝色字体</p>
+</blockquote>
+<p>这种指令非常适合 Codex。</p>
+<p>因为它有明确对象：</p>
+<ul>
+<li>改哪个文字</li>
+<li>改成什么颜色</li>
+<li>不需要重新理解整个页面</li>
+</ul>
+<h3>这种指令的优势</h3>
+<ol>
+<li>修改范围小。</li>
+<li>执行成功率高。</li>
+<li>不容易误伤其他功能。</li>
+<li>适合做 UI 微调。</li>
+</ol>
+<h3>可复制模板</h3>
+<pre><code class="language-text">请只改我标注的这个元素：
+把“____”改成____颜色。
+其他元素不要动。
+</code></pre>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-07" class="lesson-card theme-iterate" data-lesson-index="8" data-module="第二单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第二单元 · 用反馈把产品改成自己想要的样子</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">07</span>
+          <h2>07. 产品保存焦虑：数据到底存在哪里？</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>这是信任问题：个人记录产品，保存机制比炫酷功能更重要。</span></div>
+        <div class="lesson-body"><p>你很早就问：</p>
+<blockquote>
+<p>这个网站后续的内容会保存在哪里呢？<br/>
+我每次存进去的东西，它会不会保存好？</p>
+</blockquote>
+<p>这是个人记录类产品最关键的问题之一。</p>
+<p>因为用户写的是日记、情绪、灵感、收入、消费、工作状态。</p>
+<p>如果保存不可靠，用户根本不敢用。</p>
+<h3>最终保存逻辑</h3>
+<p>产品采用两层保存：</p>
+<ol>
+<li><p><strong>本地保存</strong><br/>
+先存在浏览器里，刷新页面不丢。</p>
+</li>
+<li><p><strong>云端保存</strong><br/>
+同步到 云端数据库，换设备也能恢复。</p>
+</li>
+</ol>
+<p>小白解释：</p>
+<blockquote>
+<p>本地保存像手机草稿箱。<br/>
+云端保存像同步到网盘。<br/>
+两个都有，用户才安心。</p>
+</blockquote>
+<h3>这条指令为什么重要？</h3>
+<p>因为它把产品从“玩具”推向“可以长期使用的工具”。</p>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-08" class="lesson-card theme-iterate" data-lesson-index="9" data-module="第二单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第二单元 · 用反馈把产品改成自己想要的样子</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">08</span>
+          <h2>08. 你对 AI 复盘的第一阶段需求</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>讲后续工作流：记录不是终点，导出给 ChatGPT 做长期复盘才是延展价值。</span></div>
+        <div class="lesson-body"><p>你说过：</p>
+<blockquote>
+<p>我需要尝试把内容保存到云端，最后也需要保存一个可以输出给 ChatGPT、让它更好理解的格式。<br/>
+我需要它帮我完成：</p>
+<ol>
+<li>帮我复盘</li>
+<li>帮我归纳总结</li>
+<li>看看哪些方案可实施，哪些不能实施<br/>
+更多的事情我需要它帮我总结一下。</li>
+</ol>
+</blockquote>
+<p>这条指令确定了一个重要方向：</p>
+<blockquote>
+<p>这个产品不只是记录，还要能把记录加工成给 ChatGPT 继续理解的资料包。</p>
+</blockquote>
+<p>后来因此有了：</p>
+<ul>
+<li>ChatGPT 复盘资料包</li>
+<li>导出 Markdown</li>
+<li>原始记录 + AI 复盘 + 统计信息</li>
+<li>可以复制给 ChatGPT 的格式</li>
+</ul>
+<h3>这条指令的价值</h3>
+<p>它不是只考虑当前页面，而是考虑后续工作流。</p>
+<p>也就是说：</p>
+<pre><code class="language-text">网站记录
+  ↓
+AI 初步整理
+  ↓
+导出资料包
+  ↓
+ChatGPT 深度复盘
+</code></pre>
+<p>这让产品有了更强的延展性。</p>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-09" class="lesson-card theme-iterate" data-lesson-index="10" data-module="第二单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第二单元 · 用反馈把产品改成自己想要的样子</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">09</span>
+          <h2>09. 待办功能：从三个板块到四个板块</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>提醒学员：待办只能承接明确动作，不能把每条碎碎念都变成任务。</span></div>
+        <div class="lesson-body"><p>你提出：</p>
+<blockquote>
+<p>再帮我加入一个待办事项在最下面，前面有小勾勾，完成了就取消一下。<br/>
+就相当于最下面要有四个板块。<br/>
+把待办清单变成第二个。</p>
+</blockquote>
+<p>这条指令非常具体。</p>
+<p>它包含：</p>
+<ul>
+<li>新增什么：待办事项</li>
+<li>放哪里：底部导航</li>
+<li>交互方式：小勾勾，完成后可取消</li>
+<li>顺序：第二个</li>
+</ul>
+<h3>它带来的产品变化</h3>
+<p>底部导航变成：</p>
+<ol>
+<li>碎碎念</li>
+<li>待办</li>
+<li>复盘</li>
+<li>统计</li>
+</ol>
+<p>待办页可以：</p>
+<ul>
+<li>新增待办</li>
+<li>勾选完成</li>
+<li>再点取消</li>
+<li>删除待办</li>
+<li>从复盘一键加入待办</li>
+</ul>
+<h3>产品意义</h3>
+<p>它让复盘不只是“看懂自己”，也可以沉淀成少量行动。</p>
+<p>但后来也需要加边界：</p>
+<blockquote>
+<p>不是每条碎碎念都要变成待办。</p>
+</blockquote>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-10" class="lesson-card theme-iterate" data-lesson-index="11" data-module="第二单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第二单元 · 用反馈把产品改成自己想要的样子</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">10</span>
+          <h2>10. 【授权信息已脱敏】与云端同步问题</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>把技术词翻译成人话：用户不用懂【授权信息已脱敏】，只需要知道登录后会保存。</span></div>
+        <div class="lesson-body"><p>你问过：</p>
+<blockquote>
+<p>这个【授权信息已脱敏】是啥呀？<br/>
+那我同步云端，需要填什么口令呢？<br/>
+给我同步口令同步肯定不对呀。</p>
+</blockquote>
+<p>这些问题暴露出一个非常重要的产品问题：</p>
+<blockquote>
+<p>内部配置和用户使用不能混在一起。</p>
+</blockquote>
+<p>对普通用户来说，“【授权信息已脱敏】”“同步口令”“云端同步”这些词很容易混乱。</p>
+<h3>产品避坑</h3>
+<ol>
+<li>用户不应该理解后端配置。</li>
+<li>用户只需要知道“登录后会保存”。</li>
+<li>云端同步失败时，要说人话。</li>
+<li>不要让用户感觉自己要填一堆技术参数。</li>
+</ol>
+<h3>小白讲法</h3>
+<blockquote>
+<p>用户不是来配置系统的。<br/>
+用户只是想写东西并保存。<br/>
+技术细节应该藏在后面。</p>
+</blockquote>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-11" class="lesson-card theme-ai" data-lesson-index="12" data-module="第三单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第三单元 · AI 接入、复盘人格与体验边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">11</span>
+          <h2>11. AI 接入过程：OpenAI、付款、地区、AI 接口服务</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>这是 AI 产品真实落地课：Key、付款、地区、云函数和供应商替换都会出现。</span></div>
+        <div class="lesson-body"><p>在 AI 配置过程中，出现了很多现实问题：</p>
+<ul>
+<li>OpenAI 【接口密钥已脱敏】</li>
+<li>付款方式</li>
+<li>Visa</li>
+<li>收费标准</li>
+<li>中国地区限制</li>
+<li>是否可以写别的国家</li>
+<li>能不能用 CCWitch</li>
+<li>AI 接口服务</li>
+<li>AI 接口服务 【接口密钥已脱敏】</li>
+</ul>
+<p>这段过程非常适合做成课程里的“真实接入避坑”。</p>
+<h3>关键经验</h3>
+<p>AI 产品真正落地，不只是 Prompt。</p>
+<p>还包括：</p>
+<ol>
+<li>用哪个模型。</li>
+<li>【接口密钥已脱敏】 哪里拿。</li>
+<li>能不能付款。</li>
+<li>地区是否支持。</li>
+<li>是否有国内可用替代。</li>
+<li>私钥不能放前端。</li>
+<li>需要云端函数做中转。</li>
+</ol>
+<h3>最终方案</h3>
+<p>使用 云端数据库 后端函数 作为 AI 代理。</p>
+<p>前端不直接暴露 【接口密钥已脱敏】。</p>
+<p>AI 可切换供应商，比如 AI 接口服务。</p>
+<p>小白解释：</p>
+<blockquote>
+<p>前端网页不能直接拿着钥匙去找 AI。<br/>
+要有一个安全的中间人，帮网页去请求 AI。<br/>
+这个中间人就是云端函数。</p>
+</blockquote>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-12" class="lesson-card theme-ai" data-lesson-index="13" data-module="第三单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第三单元 · AI 接入、复盘人格与体验边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">12</span>
+          <h2>12. 保存后输入框不清空的问题</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>从真实操作反馈里优化体验：保存后清空输入框，让结果出现在列表里。</span></div>
+        <div class="lesson-body"><p>你说：</p>
+<blockquote>
+<p>我在“晶晶的碎碎念”里面发完一篇东西并保存后，它还会显示在输入框那里。能不能保存完之后，让它直接显示在下方列表里？</p>
+</blockquote>
+<p>这是一条非常典型的真实使用反馈。</p>
+<h3>为什么有用？</h3>
+<p>因为它不是抽象功能，而是明确描述了：</p>
+<ul>
+<li>我做了什么：保存一篇东西</li>
+<li>现在发生什么：还显示在输入框</li>
+<li>我希望怎样：显示在下方列表</li>
+</ul>
+<h3>它推动的变化</h3>
+<ul>
+<li>保存后清空输入框。</li>
+<li>记录进入最近列表。</li>
+<li>用户更清楚“已经保存成功”。</li>
+</ul>
+<h3>可复制模板</h3>
+<pre><code class="language-text">我做了____操作。
+现在页面____，让我觉得____。
+我希望改成____。
+</code></pre>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-13" class="lesson-card theme-ai" data-lesson-index="14" data-module="第三单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第三单元 · AI 接入、复盘人格与体验边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">13</span>
+          <h2>13. 删除按钮需求</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>个人工具必须给用户控制权，能写也要能删。</span></div>
+        <div class="lesson-body"><p>你提出：</p>
+<blockquote>
+<p>在“今天想说”这一行的右边，想要一个删除的小按钮，方便我把内容删除掉。</p>
+</blockquote>
+<p>这条指令具体、明确、可执行。</p>
+<h3>产品意义</h3>
+<p>个人记录类产品一定要让用户有控制权。</p>
+<p>用户不只要能写，还要能删除。</p>
+<p>尤其是碎碎念、情绪、私人内容，删除权非常重要。</p>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-14" class="lesson-card theme-ai" data-lesson-index="15" data-module="第三单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第三单元 · AI 接入、复盘人格与体验边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">14</span>
+          <h2>14. 待办完成后的鼓励语</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>陪伴感不是大功能，往往是一句完成后的温柔回应。</span></div>
+        <div class="lesson-body"><p>你提出：</p>
+<blockquote>
+<p>在待办事项里，当我记录“今天完成了什么”之后，希望能在这句话的旁边或下面，自动生成一句鼓励我的小话。</p>
+</blockquote>
+<p>这是一条很有产品气质的需求。</p>
+<p>它不是功能刚需，但能增强陪伴感。</p>
+<h3>为什么有用？</h3>
+<p>它把待办从冷冰冰的任务列表，变成更像“有人看见我完成了”。</p>
+<p>比如：</p>
+<ul>
+<li>好耶，这不是待办清零，是你又多了一点掌控感。</li>
+<li>今天有推进就很好。</li>
+<li>小小完成，也算把自己往前带了一点。</li>
+</ul>
+<h3>产品价值</h3>
+<p>这种细节会让工具更像 Liz 的专属产品，而不是通用模板。</p>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-15" class="lesson-card theme-ai" data-lesson-index="16" data-module="第三单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第三单元 · AI 接入、复盘人格与体验边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">15</span>
+          <h2>15. 最近记录太长的问题</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>列表页负责找东西，详情页负责看完整内容，这是信息架构基础。</span></div>
+        <div class="lesson-body"><p>你说：</p>
+<blockquote>
+<p>最近记录这个地方显示得太长了，我整条小文章都直接露在这里了。<br/>
+希望能短一点，可以点进去编辑，或者支持往下滑动编辑。</p>
+</blockquote>
+<p>这是一条非常好的信息架构反馈。</p>
+<h3>问题本质</h3>
+<p>列表页不应该展示完整文章。</p>
+<p>列表页的作用是：</p>
+<ul>
+<li>快速浏览</li>
+<li>找到某条记录</li>
+<li>进入详情</li>
+</ul>
+<p>不是阅读长文。</p>
+<h3>改进方向</h3>
+<ul>
+<li>最近记录只显示摘要。</li>
+<li>显示日期和时间。</li>
+<li>点击“查看/编辑”再展开。</li>
+<li>编辑时可以拉长。</li>
+</ul>
+<h3>产品经验</h3>
+<blockquote>
+<p>列表页负责找东西，详情页负责看完整内容。<br/>
+不要把所有内容都塞在列表里。</p>
+</blockquote>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-16" class="lesson-card theme-ai" data-lesson-index="17" data-module="第三单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第三单元 · AI 接入、复盘人格与体验边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">16</span>
+          <h2>16. 统计页需求：财务、工作、卡点打分</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>统计页不要塞设置。一个页面只做一类事。</span></div>
+        <div class="lesson-body"><p>你后来明确说：</p>
+<blockquote>
+<p>统计应该是最近我的，比如说：</p>
+<ol>
+<li>我的财务状况比较健康，可以给我打个分</li>
+<li>我的工作状态给我打个分</li>
+<li>我的卡点给我打个分<br/>
+给我一点点小建议。</li>
+</ol>
+</blockquote>
+<p>这条指令让统计页变得更有意义。</p>
+<h3>早期问题</h3>
+<p>一开始统计页里混了：</p>
+<ul>
+<li>同步云端</li>
+<li>下载 GPT 资料包</li>
+<li>复制给 GPT</li>
+<li>复盘内容</li>
+</ul>
+<p>这些东西不属于统计。</p>
+<h3>后来调整</h3>
+<p>统计页改成：</p>
+<ul>
+<li>财务健康分</li>
+<li>工作状态分</li>
+<li>卡点压力分</li>
+<li>判断依据</li>
+<li>最近高频主题</li>
+<li>最近最值得挖的素材</li>
+<li>本周复盘</li>
+</ul>
+<p>设置类功能放到设置入口。</p>
+<h3>产品原则</h3>
+<blockquote>
+<p>一个页面只做一类事。<br/>
+统计页就看趋势和状态。<br/>
+设置、同步、导出不要混进去。</p>
+</blockquote>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-17" class="lesson-card theme-ai" data-lesson-index="18" data-module="第三单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第三单元 · AI 接入、复盘人格与体验边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">17</span>
+          <h2>17. AI 复盘显示问题</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>AI 返回了但用户看不到，就等于失败。产品必须重视结果可见性。</span></div>
+        <div class="lesson-body"><p>你多次问：</p>
+<blockquote>
+<p>复盘好了的东西到底在哪里呀？<br/>
+可是你每次这个复盘好了下面还是没有内容。<br/>
+还是显示复盘没有成功。</p>
+</blockquote>
+<p>这是产品里非常严重的问题。</p>
+<p>因为对用户来说：</p>
+<blockquote>
+<p>如果我点了按钮，但看不到结果，那就是失败。</p>
+</blockquote>
+<p>哪怕后台真的返回了，也没用。</p>
+<h3>需要解决的链路</h3>
+<pre><code class="language-text">点击复盘
+  ↓
+显示等待状态
+  ↓
+AI 返回结果
+  ↓
+保存到当前记录
+  ↓
+页面切到复盘结果
+  ↓
+用户能直接看到
+</code></pre>
+<h3>产品经验</h3>
+<p>AI 产品必须重视“结果可见性”。</p>
+<p>用户不关心后台有没有成功。</p>
+<p>用户只关心：</p>
+<ul>
+<li>我点了</li>
+<li>它有没有反应</li>
+<li>结果在哪里</li>
+<li>失败了为什么</li>
+<li>能不能稍后重试</li>
+</ul>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-18" class="lesson-card theme-ai" data-lesson-index="19" data-module="第三单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第三单元 · AI 接入、复盘人格与体验边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">18</span>
+          <h2>18. 等待进度条需求</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>等待不可怕，不确定才可怕。进度条解决的是心理安全感。</span></div>
+        <div class="lesson-body"><p>你说：</p>
+<blockquote>
+<p>“正在复盘”的等待秒数，能不能变成一个进度条？<br/>
+不然一直这样干等着，我会没有安全感。</p>
+</blockquote>
+<p>这条指令特别有价值。</p>
+<p>因为它揭示了 AI 产品的一个关键体验：</p>
+<blockquote>
+<p>等待不可怕，不确定才可怕。</p>
+</blockquote>
+<h3>解决方式</h3>
+<ul>
+<li>加进度条。</li>
+<li>告诉用户通常需要 10-30 秒。</li>
+<li>失败时温和提示。</li>
+<li>不影响原始碎碎念保存。</li>
+</ul>
+<h3>产品经验</h3>
+<p>AI 响应慢时，一定要给用户心理预期。</p>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-19" class="lesson-card theme-ai" data-lesson-index="20" data-module="第三单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第三单元 · AI 接入、复盘人格与体验边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">19</span>
+          <h2>19. 复盘太空、太像 AI 总结的问题</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>负面示例非常关键。不要只说“不要空”，要列出哪些句子禁止出现。</span></div>
+        <div class="lesson-body"><p>你给过非常详细的指令：</p>
+<blockquote>
+<p>现在的问题是：复盘内容太空、太像 AI 总结，没有真实细节，也没有实质性帮助。<br/>
+不要再写这种空话：<br/>
+有一件真实发生的事值得被看见。<br/>
+今天状态比较真实。<br/>
+里面既有推进，也有压力。<br/>
+冲动消费需要留意。<br/>
+睡眠不足会影响明天状态。<br/>
+财务信息还不够。</p>
+</blockquote>
+<p>这条指令非常有用。</p>
+<h3>为什么？</h3>
+<p>因为它不仅说“不要空”，还列出了具体不能写的句子。</p>
+<p>这叫负面示例。</p>
+<p>AI 很需要负面示例。</p>
+<h3>它推动的变化</h3>
+<p>AI 不再写泛泛总结，而要基于具体内容：</p>
+<ul>
+<li>日本逛街</li>
+<li>买包和衣服</li>
+<li>花钱焦虑</li>
+<li>小程序</li>
+<li>抖音视频</li>
+<li>卖货收入</li>
+<li>熬夜去冲绳</li>
+</ul>
+<h3>可复制模板</h3>
+<pre><code class="language-text">不要再写这些句子：
+1. ____
+2. ____
+3. ____
+
+这些话的问题是：
+____
+
+请改成：
+基于用户真实内容，写具体细节。
+</code></pre>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-20" class="lesson-card theme-ai" data-lesson-index="21" data-module="第三单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第三单元 · AI 接入、复盘人格与体验边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">20</span>
+          <h2>20. 朋友式复盘人格</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>AI 人格要定清楚：不是老师、不是咨询师，而是懂你的朋友。</span></div>
+        <div class="lesson-body"><p>你后来进一步要求：</p>
+<blockquote>
+<p>我希望它更像一个懂我的朋友，像小言一样跟我说话。<br/>
+先接住我的状态，而不是马上分析我。</p>
+</blockquote>
+<p>并给了例子：</p>
+<blockquote>
+<p>很好呀栗子，你今天买了一件自己真的喜欢的衣服，如果它能让你在旅行里开心一点，那它就不只是消费，也是一种奖励自己。</p>
+</blockquote>
+<p>这条指令把 AI 复盘的人格真正定下来了。</p>
+<h3>最终 AI 人格</h3>
+<p>不是：</p>
+<ul>
+<li>老师</li>
+<li>教练</li>
+<li>咨询师</li>
+<li>分析师</li>
+<li>报告生成器</li>
+</ul>
+<p>而是：</p>
+<blockquote>
+<p>一个懂你的朋友，先接住你，再轻轻带一下方向。</p>
+</blockquote>
+<h3>语气要求</h3>
+<ul>
+<li>温柔</li>
+<li>亲近</li>
+<li>真实</li>
+<li>有情绪价值</li>
+<li>不假大空</li>
+<li>不过度鸡汤</li>
+<li>不一行一句</li>
+<li>像微信里认真回你</li>
+</ul>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-21" class="lesson-card theme-ai" data-lesson-index="22" data-module="第三单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第三单元 · AI 接入、复盘人格与体验边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">21</span>
+          <h2>21. 最关键的产品方向：碎碎念不是作业</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>这是全案最高原则：所有功能都要服从“碎碎念不是作业”。</span></div>
+        <div class="lesson-body"><p>这是整个项目最重要的指令之一：</p>
+<blockquote>
+<p>这个碎碎念工具，本质不是任务管理工具，也不是内容生产工具，更不是让我每天写作业。<br/>
+它首先是一个让我抒发情绪、记录灵感、随便说话的地方。</p>
+</blockquote>
+<p>这条指令直接改变了产品本质。</p>
+<h3>之前的逻辑</h3>
+<pre><code class="language-text">记录
+  ↓
+复盘
+  ↓
+提炼素材
+  ↓
+生成行动
+  ↓
+周期总结
+</code></pre>
+<h3>后来的逻辑</h3>
+<pre><code class="language-text">先允许表达
+  ↓
+判断它是什么
+  ↓
+情绪就陪一下
+  ↓
+流水账就存着
+  ↓
+灵感才提炼
+  ↓
+明确动作才加入待办
+</code></pre>
+<h3>这条指令为什么极其有用？</h3>
+<p>因为它不是改功能，而是重新定义产品原则。</p>
+<p>它让所有后续设计都有了判断标准：</p>
+<blockquote>
+<p>这个功能会不会让用户觉得自己在交作业？<br/>
+如果会，就要改。</p>
+</blockquote>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-22" class="lesson-card theme-ai" data-lesson-index="23" data-module="第三单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第三单元 · AI 接入、复盘人格与体验边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">22</span>
+          <h2>22. “只保存，不处理”的意义</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>“只保存，不处理”让用户拥有不被分析的自由。</span></div>
+        <div class="lesson-body"><p>你要求：</p>
+<blockquote>
+<p>在复盘结果下方增加一个按钮：只保存，不处理。<br/>
+用户不想把这条变成内容，也不想变成待办，只是想记录。</p>
+</blockquote>
+<p>这个按钮很小，但产品价值很大。</p>
+<p>它给用户一种许可：</p>
+<blockquote>
+<p>我可以只是说说话。<br/>
+我不用让每句话都有用。</p>
+</blockquote>
+<h3>产品意义</h3>
+<p>很多 AI 工具的问题是太积极。</p>
+<p>用户一输入，AI 就开始：</p>
+<ul>
+<li>总结</li>
+<li>行动计划</li>
+<li>商业洞察</li>
+<li>内容选题</li>
+<li>待办任务</li>
+</ul>
+<p>但人不是每天都想被分析。</p>
+<p>“只保存，不处理”让产品更懂人。</p>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-23" class="lesson-card theme-ai" data-lesson-index="24" data-module="第三单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第三单元 · AI 接入、复盘人格与体验边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">23</span>
+          <h2>23. 去掉“如果只留一个很小的下一步”</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>一小句文案也会改变产品气质。别让朋友式复盘变回任务安排。</span></div>
+        <div class="lesson-body"><p>你后来截图指出：</p>
+<blockquote>
+<p>这句话能不能不要啊？不要这个东西有什么用啊？</p>
+</blockquote>
+<p>指的是：</p>
+<blockquote>
+<p>如果只留一个很小的下一步，我会选这个……</p>
+</blockquote>
+<p>这条反馈非常细，但很有价值。</p>
+<h3>为什么这句话不好？</h3>
+<p>它又把复盘拉回了“任务感”。</p>
+<p>用户只是想被接住，结果最后又被安排一个动作。</p>
+<p>这违背了“碎碎念不是作业”。</p>
+<h3>最终处理</h3>
+<ul>
+<li>新生成的复盘正文不再写这种话。</li>
+<li>已经保存的旧复盘，页面显示时也过滤掉。</li>
+<li>行动建议只在需要时出现在待办区域，不塞进朋友式正文。</li>
+</ul>
+<h3>产品经验</h3>
+<blockquote>
+<p>有时候一整套体验变糟，不是因为大功能错了，而是一句话不对。</p>
+</blockquote>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-24" class="lesson-card theme-deploy" data-lesson-index="25" data-module="第四单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第四单元 · 上线部署与数据边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">24</span>
+          <h2>24. 部署上线与独立链接</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>本地网站像电脑里的小店，部署后才有真正门牌号。</span></div>
+        <div class="lesson-body"><p>你说：</p>
+<blockquote>
+<p>帮我部署，我要随时打开。</p>
+</blockquote>
+<p>于是网站从本地变成线上链接。</p>
+<h3>本地访问的问题</h3>
+<p>本地地址只能在同一个 Wi-Fi 下打开。</p>
+<p>小白解释：</p>
+<blockquote>
+<p>本地网站像开在你电脑里的小店。<br/>
+手机要进去，就得和电脑在同一个局域网。<br/>
+线上部署以后，才像有了真正门牌号。</p>
+</blockquote>
+<h3>最终独立链接</h3>
+<p>碎碎念独立站点：</p>
+<blockquote>
+<p>【演示链接已脱敏】</p>
+</blockquote>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-25" class="lesson-card theme-deploy" data-lesson-index="26" data-module="第四单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第四单元 · 上线部署与数据边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">25</span>
+          <h2>25. 覆盖商业产品工具链接的严重坑</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>部署前必须确认站点，否则“上线成功”也可能是事故。</span></div>
+        <div class="lesson-body"><p>部署时出现过一个严重问题：</p>
+<blockquote>
+<p>碎碎念网站和商业产品工具重合了。</p>
+</blockquote>
+<p>原因是碎碎念被发布到了原来的商业产品工具 部署平台 站点。</p>
+<p>后来做了两件事：</p>
+<ol>
+<li>把商业产品工具还原到原来的版本。</li>
+<li>给碎碎念新建独立站点。</li>
+</ol>
+<h3>最终状态</h3>
+<p>商业产品工具：</p>
+<blockquote>
+<p>【演示链接已脱敏】</p>
+</blockquote>
+<p>碎碎念：</p>
+<blockquote>
+<p>【演示链接已脱敏】</p>
+</blockquote>
+<h3>这个坑的价值</h3>
+<p>这件事非常适合讲给学员。</p>
+<p>因为它说明：</p>
+<blockquote>
+<p>产品部署不是只看“上线成功”。<br/>
+还要确认上线到了哪个站点。<br/>
+不同产品一定要有独立链接、独立配置、独立数据边界。</p>
+</blockquote>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-26" class="lesson-card theme-deploy" data-lesson-index="27" data-module="第四单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第四单元 · 上线部署与数据边界</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">26</span>
+          <h2>26. 学员数据是否丢失的问题</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>页面代码和用户数据是两回事，但部署前必须确认数据在哪里。</span></div>
+        <div class="lesson-body"><p>你问：</p>
+<blockquote>
+<p>我商业产品工具之前的那些学员，25 号到 30 号期间填过东西的那些学员，他们的数据还在吗？<br/>
+你还原的版本里，他们的东西难道没了吗？</p>
+</blockquote>
+<p>这个问题非常关键。</p>
+<h3>最终确认</h3>
+<p>商业产品工具的数据不是存在 部署平台 静态页面里。</p>
+<p>它的保存逻辑是：</p>
+<ul>
+<li>浏览器本地保存一份。</li>
+<li>登录后同步到 云端数据库。</li>
+<li>登录时从 云端数据库 读取。</li>
+</ul>
+<p>所以还原 部署平台 页面版本不会删除 云端数据库 里的学员数据。</p>
+<h3>产品经验</h3>
+<blockquote>
+<p>页面代码和用户数据是两回事。<br/>
+回滚页面，不等于回滚数据库。<br/>
+但部署前一定要知道数据到底存在哪里。</p>
+</blockquote>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-27" class="lesson-card theme-course" data-lesson-index="28" data-module="第五单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第五单元 · 指令复盘、模板库与课程化</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">27</span>
+          <h2>27. 所有有用指令复盘</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>把高价值指令分类型，学员才知道自己下次怎么复用。</span></div>
+        <div class="lesson-body"><p>下面把你一路给过的高价值指令整理成类型。</p>
+<hr/>
+<h3>有用指令 1：明确产品目标</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>我想做一个网站，把它做成 Liz 的专属成长日记。</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>明确了产品归属：Liz 专属。</li>
+<li>明确了产品类型：成长日记。</li>
+<li>明确了使用频率：每天。</li>
+</ul>
+<p>可复制模板：</p>
+<pre><code class="language-text">我想做一个____，它是给____用的。
+主要目的是____。
+我每天/每周会用它来____。
+</code></pre>
+<hr/>
+<h3>有用指令 2：列出输入内容</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>我每天会提供：今天干了什么、成长了什么、赚了多少钱、很多念头。</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>直接定义了数据字段。</li>
+<li>让 Codex 知道表单应该收什么。</li>
+<li>后续统计也有依据。</li>
+</ul>
+<p>可复制模板：</p>
+<pre><code class="language-text">用户会输入这些内容：
+1. ____
+2. ____
+3. ____
+4. ____
+</code></pre>
+<hr/>
+<h3>有用指令 3：给完整实施计划</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>PLEASE IMPLEMENT THIS PLAN...</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>功能清楚。</li>
+<li>数据结构清楚。</li>
+<li>接口清楚。</li>
+<li>测试要求清楚。</li>
+</ul>
+<p>适合场景：</p>
+<p>当你已经想清楚要什么时，可以给 Codex 一份完整计划。</p>
+<hr/>
+<h3>有用指令 4：明确视觉风格不满意</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>好难看，我不想要这样子的设计。</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>及时打断错误方向。</li>
+<li>防止继续在错误审美上微调。</li>
+</ul>
+<p>更好写法：</p>
+<pre><code class="language-text">这个版本不对，主要问题是：
+1. ____
+2. ____
+3. ____
+我希望改成____风格。
+</code></pre>
+<hr/>
+<h3>有用指令 5：强调手机使用</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>我要手机版本，不要电脑版本，我要在手机上使用。</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>直接决定布局策略。</li>
+<li>避免做成后台系统。</li>
+<li>符合真实碎碎念场景。</li>
+</ul>
+<hr/>
+<h3>有用指令 6：给参考图</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>帮我参考这种 UI 设计和排版。</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>图片能传达文字说不清的审美。</li>
+<li>AI 更容易把握颜色、圆角、卡片、排版。</li>
+</ul>
+<hr/>
+<h3>有用指令 7：提出保存担忧</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>内容会保存在哪里？会不会保存好？</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>把产品从“玩具”推向“可长期使用”。</li>
+<li>促使设计本地 + 云端双保存。</li>
+</ul>
+<hr/>
+<h3>有用指令 8：提出具体功能顺序</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>把待办清单变成第二个。</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>明确导航顺序。</li>
+<li>不需要 Codex 猜。</li>
+</ul>
+<hr/>
+<h3>有用指令 9：给真实 bug 场景</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>6 月 28 号写了两条，第二条把前一条覆盖了。</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>有时间。</li>
+<li>有操作。</li>
+<li>有结果。</li>
+<li>能定位数据结构问题。</li>
+</ul>
+<hr/>
+<h3>有用指令 10：提供真实测试文本</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>今天做了一个日记的小程序，然后发了三条抖音视频……</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>真实文本比假测试更能验证 AI。</li>
+<li>能测复杂场景：工作、收入、消费、旅行、熬夜。</li>
+</ul>
+<hr/>
+<h3>有用指令 11：给负面文案示例</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>不要再写“今天状态比较真实”“冲动消费需要留意”这种空话。</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>AI 知道哪些句子禁止出现。</li>
+<li>能显著降低报告腔。</li>
+</ul>
+<hr/>
+<h3>有用指令 12：重新定义产品本质</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>它不是任务管理工具，也不是内容生产工具，更不是让我每天写作业。</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>这是最高级别的产品指令。</li>
+<li>它重新定义了所有功能的边界。</li>
+</ul>
+<hr/>
+<h3>有用指令 13：指出一句文案没意义</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>这句话能不能不要啊？不要这个东西有什么用啊？</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>精准清理体验里的噪音。</li>
+<li>让 AI 结果更像朋友，而不是任务安排。</li>
+</ul>
+<hr/>
+<h3>有用指令 14：要求独立链接</h3>
+<p>代表指令：</p>
+<blockquote>
+<p>碎碎念单独做一个链接，还原我的商业产品工具。</p>
+</blockquote>
+<p>为什么有用：</p>
+<ul>
+<li>明确两个产品边界。</li>
+<li>避免部署和数据混乱。</li>
+</ul>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-28" class="lesson-card theme-course" data-lesson-index="29" data-module="第五单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第五单元 · 指令复盘、模板库与课程化</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">28</span>
+          <h2>28. 没那么有用的指令复盘</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>告诉学员：没那么有用不等于错，而是需要补更多上下文。</span></div>
+        <div class="lesson-body"><p>下面这些指令不是错，而是如果单独使用，容易让 Codex 判断不够准确。</p>
+<hr/>
+<h3>没那么有用 1：只说“难看”</h3>
+<p>问题：</p>
+<p>AI 不知道具体难看在哪里。</p>
+<p>更好方式：</p>
+<pre><code class="language-text">难看的原因是：
+颜色____
+排版____
+字体____
+整体感觉____
+</code></pre>
+<hr/>
+<h3>没那么有用 2：一次性塞太多功能</h3>
+<p>问题：</p>
+<p>AI 容易做成大杂烩。</p>
+<p>更好方式：</p>
+<pre><code class="language-text">这次只做：
+1. ____
+2. ____
+
+其他功能先不要做。
+</code></pre>
+<hr/>
+<h3>没那么有用 3：只说“AI 复盘失败”</h3>
+<p>问题：</p>
+<p>不知道是接口失败、保存失败、显示失败还是 Prompt 问题。</p>
+<p>更好方式：</p>
+<pre><code class="language-text">我点击了____。
+页面显示____。
+我预期____。
+实际____。
+请按接口、保存、显示三个环节排查。
+</code></pre>
+<hr/>
+<h3>没那么有用 4：让 AI 直接去拿后台数据</h3>
+<p>问题：</p>
+<p>很多后台数据需要账号授权，AI 不能凭空获取。</p>
+<p>更好方式：</p>
+<pre><code class="language-text">我不知道这个 key 在哪里。
+请一步一步告诉我：
+打开哪里、点哪里、复制哪一段。
+</code></pre>
+<hr/>
+<h3>没那么有用 5：情绪强但目标不明确</h3>
+<p>问题：</p>
+<p>Codex 能感受到紧急，但不知道该修哪里。</p>
+<p>更好方式：</p>
+<pre><code class="language-text">我现在很急。
+请优先做三件事：
+1. 排查____
+2. 修复____
+3. 告诉我____
+</code></pre>
+<hr/>
+<h3>没那么有用 6：中英文名词突然出现</h3>
+<p>比如：</p>
+<ul>
+<li>ccwitch</li>
+<li>AI 接口服务</li>
+<li>key 在哪里</li>
+</ul>
+<p>问题：</p>
+<p>如果没有上下文，AI 要先猜这是平台、模型、接口还是账号。</p>
+<p>更好方式：</p>
+<pre><code class="language-text">我现在要把 AI 模型从 OpenAI 换成 AI 接口服务。
+我已经有 【接口密钥已脱敏】。
+请你帮我把复盘接口改成调用 AI 接口服务。
+</code></pre>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-29" class="lesson-card theme-course" data-lesson-index="30" data-module="第五单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第五单元 · 指令复盘、模板库与课程化</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">29</span>
+          <h2>29. 指令质量总表</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>用总表帮助学员建立判断标准：什么指令值得模仿，什么要改写。</span></div>
+        <div class="lesson-body"><table>
+<thead>
+<tr>
+<th>指令类型</th>
+<th style="text-align:right">有用程度</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>明确产品目标</td>
+<td style="text-align:right">高</td>
+<td>决定产品方向</td>
+</tr>
+<tr>
+<td>明确输入字段</td>
+<td style="text-align:right">高</td>
+<td>决定数据结构</td>
+</tr>
+<tr>
+<td>给完整计划</td>
+<td style="text-align:right">高</td>
+<td>Codex 可直接执行</td>
+</tr>
+<tr>
+<td>明确手机端</td>
+<td style="text-align:right">极高</td>
+<td>决定布局和体验</td>
+</tr>
+<tr>
+<td>给参考图</td>
+<td style="text-align:right">极高</td>
+<td>决定视觉气质</td>
+</tr>
+<tr>
+<td>截图标注修改点</td>
+<td style="text-align:right">极高</td>
+<td>修改范围清楚</td>
+</tr>
+<tr>
+<td>提供真实样本</td>
+<td style="text-align:right">极高</td>
+<td>能测试 AI 结果</td>
+</tr>
+<tr>
+<td>给负面示例</td>
+<td style="text-align:right">极高</td>
+<td>能避免报告腔</td>
+</tr>
+<tr>
+<td>重定义产品本质</td>
+<td style="text-align:right">极高</td>
+<td>改变整个产品逻辑</td>
+</tr>
+<tr>
+<td>指出具体 bug</td>
+<td style="text-align:right">极高</td>
+<td>能定位问题</td>
+</tr>
+<tr>
+<td>只说难看</td>
+<td style="text-align:right">中</td>
+<td>有情绪但缺细节</td>
+</tr>
+<tr>
+<td>只说失败</td>
+<td style="text-align:right">中低</td>
+<td>不知道失败在哪</td>
+</tr>
+<tr>
+<td>一次塞很多功能</td>
+<td style="text-align:right">中低</td>
+<td>容易功能堆叠</td>
+</tr>
+<tr>
+<td>让 AI 直接拿后台数据</td>
+<td style="text-align:right">低</td>
+<td>现实里常需要权限</td>
+</tr>
+</tbody>
+</table>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-30" class="lesson-card theme-course" data-lesson-index="31" data-module="第五单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第五单元 · 指令复盘、模板库与课程化</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">30</span>
+          <h2>30. 这个项目做对的地方</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>这里适合作为阶段性鼓励：真实需求、快速闭环、不断反馈是核心。</span></div>
+        <div class="lesson-body"><h3>1. 需求来自真实生活</h3>
+<p>不是凭空想产品，而是从每天真实的混乱、情绪、灵感里长出来。</p>
+<h3>2. 先做可用闭环</h3>
+<p>先能写、能存、能看、能复盘，再慢慢变好。</p>
+<h3>3. 及时纠正视觉方向</h3>
+<p>发现不好看就立刻说，不在错误方向上浪费时间。</p>
+<h3>4. 坚持移动端优先</h3>
+<p>因为真实使用场景就是手机。</p>
+<h3>5. 复盘人格不断调整</h3>
+<p>从报告腔改成朋友式回应。</p>
+<h3>6. 给了很多真实样本和反例</h3>
+<p>这让 AI 输出越来越贴近真实状态。</p>
+<h3>7. 重视数据保存</h3>
+<p>反复追问保存位置、云端同步、换设备恢复，这是正确的。</p>
+<h3>8. 把踩坑变成课程资产</h3>
+<p>覆盖旧站点、记录覆盖、复盘看不到，这些都能成为非常真实的教学案例。</p>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-31" class="lesson-card theme-course" data-lesson-index="32" data-module="第五单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第五单元 · 指令复盘、模板库与课程化</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">31</span>
+          <h2>31. 这个项目踩过的坑</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>踩坑不是丢脸，是最有价值的课程素材。</span></div>
+        <div class="lesson-body"><h3>坑 1：一开始太像普通日记</h3>
+<p>只是记录还不够，要有复盘、提炼、长期沉淀。</p>
+<h3>坑 2：功能越加越像作业</h3>
+<p>后来用“碎碎念不是作业”纠正。</p>
+<h3>坑 3：AI 复盘太像报告</h3>
+<p>用朋友式人格、负面示例、真实样本逐步修正。</p>
+<h3>坑 4：同一天记录覆盖</h3>
+<p>用独立 ID 解决。</p>
+<h3>坑 5：AI 结果不显示</h3>
+<p>加强复盘结果区域、状态提示和本地兜底。</p>
+<h3>坑 6：等待过程没有安全感</h3>
+<p>用进度条和提示语改善。</p>
+<h3>坑 7：API 配置复杂</h3>
+<p>最后通过云端函数 + AI 接口服务 等方式解决。</p>
+<h3>坑 8：部署覆盖旧产品</h3>
+<p>最后拆成独立站点。</p>
+<h3>坑 9：数据边界容易混</h3>
+<p>商业产品工具和碎碎念必须分开链接、分开站点、分开缓存和数据逻辑。</p>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-32" class="lesson-card theme-course" data-lesson-index="33" data-module="第五单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第五单元 · 指令复盘、模板库与课程化</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">32</span>
+          <h2>32. 可以教给学员的 Codex 协作方法</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>这是可以直接带学员练习的 Codex 协作法。</span></div>
+        <div class="lesson-body"><h3>方法 1：先说真实场景</h3>
+<pre><code class="language-text">我会在____时候使用它。
+我主要用____设备。
+我每次会输入____。
+我希望它帮我____。
+</code></pre>
+<h3>方法 2：不要怕说“不对”</h3>
+<pre><code class="language-text">这个版本不对。
+不对的原因是____。
+我希望它更像____。
+</code></pre>
+<h3>方法 3：给真实样本</h3>
+<pre><code class="language-text">请用这条真实内容测试：
+“____”
+
+如果输出像报告，就继续改。
+</code></pre>
+<h3>方法 4：给负面示例</h3>
+<pre><code class="language-text">不要写这些话：
+1. ____
+2. ____
+3. ____
+
+这些话的问题是____。
+</code></pre>
+<h3>方法 5：明确产品最高原则</h3>
+<pre><code class="language-text">这个产品最重要的原则是：
+____
+
+所有功能都要服从这个原则。
+</code></pre>
+<h3>方法 6：修 bug 要说清楚路径</h3>
+<pre><code class="language-text">我做了____。
+我预期____。
+实际____。
+请优先修这个。
+</code></pre>
+<h3>方法 7：部署前一定确认站点</h3>
+<pre><code class="language-text">请部署前确认：
+1. 当前绑定哪个站点
+2. 是否会覆盖旧项目
+3. 新链接是什么
+4. 旧链接是否保持不变
+</code></pre>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-33" class="lesson-card theme-course" data-lesson-index="34" data-module="第五单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第五单元 · 指令复盘、模板库与课程化</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">33</span>
+          <h2>33. 这个案例为什么能变成课件？</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>告诉学员为什么它能变成课：因为它包含完整过程，而不是一个孤立功能。</span></div>
+        <div class="lesson-body"><p>因为它不是一个单纯工具，而是一整套过程。</p>
+<p>它包含：</p>
+<ul>
+<li>真实需求</li>
+<li>产品定位</li>
+<li>UI 设计</li>
+<li>移动端体验</li>
+<li>数据保存</li>
+<li>云端同步</li>
+<li>AI 接入</li>
+<li>Prompt 调整</li>
+<li>部署上线</li>
+<li>错误修复</li>
+<li>指令复盘</li>
+<li>售卖思路</li>
+</ul>
+<p>这正好是一节完整的 AI 产品课。</p>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-34" class="lesson-card theme-course" data-lesson-index="35" data-module="第五单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第五单元 · 指令复盘、模板库与课程化</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">34</span>
+          <h2>34. 可以拆成课程的章节</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>这部分可以直接变成训练营大纲。</span></div>
+        <div class="lesson-body"><h3>第 1 课：如何从碎碎念里找到产品需求</h3>
+<p>讲：</p>
+<ul>
+<li>真实痛点</li>
+<li>高频场景</li>
+<li>自己先用</li>
+</ul>
+<h3>第 2 课：如何把模糊需求说给 Codex</h3>
+<p>讲：</p>
+<ul>
+<li>原始指令</li>
+<li>字段需求</li>
+<li>使用场景</li>
+</ul>
+<h3>第 3 课：如何做第一版可用产品</h3>
+<p>讲：</p>
+<ul>
+<li>输入</li>
+<li>保存</li>
+<li>展示</li>
+<li>AI 复盘</li>
+</ul>
+<h3>第 4 课：如何调整 UI 和移动端体验</h3>
+<p>讲：</p>
+<ul>
+<li>参考图</li>
+<li>手机端</li>
+<li>底部导航</li>
+<li>卡片设计</li>
+</ul>
+<h3>第 5 课：如何训练 AI 复盘语气</h3>
+<p>讲：</p>
+<ul>
+<li>不要报告腔</li>
+<li>朋友式回应</li>
+<li>真实样本</li>
+<li>负面示例</li>
+</ul>
+<h3>第 6 课：如何处理数据保存和云端同步</h3>
+<p>讲：</p>
+<ul>
+<li>本地保存</li>
+<li>云端保存</li>
+<li>原文不覆盖</li>
+<li>独立 ID</li>
+</ul>
+<h3>第 7 课：如何部署上线并避坑</h3>
+<p>讲：</p>
+<ul>
+<li>部署平台</li>
+<li>独立链接</li>
+<li>不覆盖旧项目</li>
+<li>数据边界</li>
+</ul>
+<h3>第 8 课：如何把过程变成可售卖案例</h3>
+<p>讲：</p>
+<ul>
+<li>产品故事</li>
+<li>方法论</li>
+<li>指令库</li>
+<li>复盘文档</li>
+</ul>
+<hr/></div>
+      </article>
+    
+      <article id="lesson-35" class="lesson-card theme-course" data-lesson-index="36" data-module="第五单元">
+        <div class="lesson-topline">
+          <span class="module-pill">第五单元 · 指令复盘、模板库与课程化</span>
+          <a class="backtop" href="#top">回到顶部 ↑</a>
+        </div>
+        <div class="lesson-header">
+          <span class="lesson-number">35</span>
+          <h2>35. 最后一页总结</h2>
+        </div>
+        <div class="teaching-note"><b>讲课提示</b><span>最后收束到能力：发现需求、说清楚、判断好坏、沉淀方法论。</span></div>
+        <div class="lesson-body"><p>「碎碎念日记」最值得学的不是某个功能，而是这个完整能力：</p>
+<pre><code class="language-text">发现自己的真实需求
+  ↓
+用口语说给 Codex
+  ↓
+做出第一版
+  ↓
+真实使用
+  ↓
+不断吐槽和修正
+  ↓
+用样本训练 AI
+  ↓
+修复保存和部署问题
+  ↓
+形成独立产品
+  ↓
+再把过程变成课程
+</code></pre>
+<p>这件事说明：</p>
+<blockquote>
+<p>AI 不是一次就懂你。<br/>
+但只要你能持续把“我想要什么、不想要什么、哪里不舒服、真实样本是什么”说清楚，AI 就能一点点把一个模糊想法，变成真实产品。</p>
+</blockquote>
+<p>最终最重要的能力不是会不会写代码，而是：</p>
+<ol>
+<li>能不能发现自己的真实需求。</li>
+<li>能不能把需求说清楚。</li>
+<li>能不能持续判断什么好、什么不好。</li>
+<li>能不能把踩坑过程沉淀成方法论。</li>
+<li>能不能把方法论讲给别人听。</li>
+</ol>
+<p>这就是「Liz Diary｜碎碎念日记」真正值得借鉴的地方。</p></div>
+      </article>
+    
+  </section>
+</main>
+
+<div class="floating-controls" aria-label="课件翻页控制">
+  <button id="prevSlide" type="button">上一页</button>
+  <button id="nextSlide" type="button">下一页</button>
+</div>
+
+<footer class="footer">
+  <div class="footer-card">
+    <strong>使用建议：</strong>直接双击打开 HTML 即可预览；讲课时点击右上角“课件模式”，章节会更像一页页讲义。也可以点击“打印/导出 PDF”保存课件版讲义。
+  </div>
+</footer>
+<script>
+const progress = document.querySelector('.progress');
+async function copyText(text){
+  const value = text.trim();
+  if(navigator.clipboard && window.isSecureContext){
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+  const ta = document.createElement('textarea');
+  ta.value = value;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+}
+const navLinks = [...document.querySelectorAll('.nav-list a')];
+const sections = navLinks.map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+function onScroll(){
+  const doc = document.documentElement;
+  const denom = doc.scrollHeight - doc.clientHeight;
+  progress.style.width = (denom > 0 ? (doc.scrollTop / denom) * 100 : 0) + '%';
+  let current = sections[0]?.id;
+  const marker = window.scrollY + 170;
+  for(const sec of sections){ if(sec.offsetTop <= marker) current = sec.id; }
+  navLinks.forEach(a => a.classList.toggle('active', a.dataset.target === current));
+}
+window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+document.querySelectorAll('.lesson-body pre').forEach(pre => {
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'code-copy'; btn.textContent = '复制';
+  btn.addEventListener('click', async () => {
+    const clone = pre.cloneNode(true); const b = clone.querySelector('button'); if(b) b.remove();
+    await copyText(clone.textContent);
+    btn.textContent = '已复制'; setTimeout(()=>btn.textContent='复制', 1300);
+  });
+  pre.appendChild(btn);
+});
+
+document.querySelectorAll('.template-card').forEach(card => {
+  const btn = card.querySelector('.copy-template');
+  const code = card.querySelector('code');
+  btn?.addEventListener('click', async () => {
+    await copyText(code.textContent);
+    btn.textContent = '已复制'; setTimeout(()=>btn.textContent='复制这段', 1300);
+  });
+});
+
+document.getElementById('presenterMode')?.addEventListener('click', (e) => {
+  document.body.classList.toggle('presenter');
+  e.currentTarget.textContent = document.body.classList.contains('presenter') ? '退出课件模式' : '课件模式';
+});
+document.getElementById('printPage')?.addEventListener('click', () => window.print());
+
+const allTargets = ['top', ...sections.map(s => s.id)];
+function activeIndex(){
+  let idx = 0;
+  const marker = window.scrollY + window.innerHeight * 0.38;
+  allTargets.forEach((id, i) => { const el = document.getElementById(id); if(el && el.offsetTop <= marker) idx = i; });
+  return idx;
+}
+document.getElementById('prevSlide')?.addEventListener('click', () => {
+  const idx = Math.max(0, activeIndex()-1);
+  document.getElementById(allTargets[idx])?.scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('nextSlide')?.addEventListener('click', () => {
+  const idx = Math.min(allTargets.length-1, activeIndex()+1);
+  document.getElementById(allTargets[idx])?.scrollIntoView({behavior:'smooth'});
+});
+
+document.getElementById('navSearch')?.addEventListener('input', (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  navLinks.forEach(a => {
+    const t = a.textContent.toLowerCase();
+    a.style.display = !q || t.includes(q) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>
