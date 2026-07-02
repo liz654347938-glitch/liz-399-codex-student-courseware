@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>399 Codex 陪跑课｜学员版课件</title>
+<style>
+:root{
+  --bg: oklch(1 0 0);
+  --ink: oklch(0.18 0.018 215);
+  --muted: oklch(0.43 0.018 215);
+  --line: oklch(0.88 0.012 210);
+  --surface: oklch(0.975 0.006 210);
+  --surface-strong: oklch(0.94 0.018 205);
+  --primary: oklch(0.45 0.074 200);
+  --primary-dark: oklch(0.31 0.063 202);
+  --accent: oklch(0.66 0.135 30);
+  --accent-soft: oklch(0.94 0.04 45);
+  --ok: oklch(0.56 0.11 145);
+  --warn: oklch(0.62 0.14 58);
+  --danger: oklch(0.55 0.16 25);
+  --radius: 8px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;letter-spacing:0} a{color:inherit} .notice{position:sticky;top:0;z-index:20;background:var(--primary-dark);color:white;padding:10px 20px;font-size:14px;text-align:center}.shell{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:40px;align-self:start;height:calc(100vh - 40px);padding:24px 18px;border-right:1px solid var(--line);background:var(--surface);overflow:auto}.brand{font-weight:800;line-height:1.2;font-size:20px;margin-bottom:8px}.side p{font-size:13px;color:var(--muted);margin:0 0 18px}.side .byline{margin:6px 0 10px;color:var(--primary-dark);font-weight:800}.nav{display:grid;gap:6px}.nav a{text-decoration:none;padding:9px 10px;border-radius:6px;color:var(--muted);font-size:14px}.nav a:hover{background:white;color:var(--ink)}.main{min-width:0}.hero{padding:72px clamp(22px,6vw,72px) 46px;border-bottom:1px solid var(--line);background:linear-gradient(135deg, oklch(0.98 0.006 205), white 45%, oklch(0.96 0.02 58))}.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:34px;align-items:center;max-width:1180px}.label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:white;border-radius:999px;padding:6px 10px;font-size:13px;color:var(--primary-dark);font-weight:700}.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.02;margin:18px 0 18px;letter-spacing:0;text-wrap:balance}.subtitle{font-size:clamp(18px,2vw,24px);line-height:1.45;color:var(--muted);max-width:760px}.hero-note{margin-top:22px;padding:15px 16px;border:1px solid var(--line);border-radius:var(--radius);background:white;max-width:780px}.diagram{background:var(--primary-dark);color:white;border-radius:var(--radius);padding:22px;min-height:360px;display:grid;align-content:center;gap:14px;box-shadow:0 24px 80px oklch(0.45 0.074 200 / .22)}.flow{display:grid;gap:10px}.flow div{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid oklch(1 0 0 / .2);padding:12px;border-radius:6px;background:oklch(1 0 0 / .06)}.flow b{font-size:15px}.flow span{font-size:12px;color:oklch(0.9 0.02 200)}section{padding:48px clamp(22px,6vw,72px);border-bottom:1px solid var(--line)}.section-inner{max-width:1180px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}.section-head h2{font-size:clamp(28px,3.3vw,44px);line-height:1.12;margin:0;text-wrap:balance}.section-head p{color:var(--muted);max-width:560px;margin:0}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:20px}.panel h3{margin:0 0 8px;font-size:20px}.panel p,.panel li{color:var(--muted)}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.step{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:16px}.step span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--primary);color:white;font-weight:800;margin-bottom:10px}.case-list{display:grid;gap:12px}.case{display:grid;grid-template-columns:180px 1fr;gap:18px;border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:white}.case strong{font-size:18px}.case p{margin:0;color:var(--muted)}.prompt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}.prompt-item{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}.prompt-item>div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);background:white}.copy{border:0;border-radius:6px;background:var(--primary);color:white;padding:7px 10px;font-weight:700;cursor:pointer}.copy:focus-visible{outline:3px solid var(--accent)}pre{margin:0;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:oklch(0.22 0.016 215)}.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.day{border:1px solid var(--line);border-radius:var(--radius);background:white;padding:16px}.day span{font-weight:800;color:var(--primary)}.day h3{margin:6px 0 8px}.day p{color:var(--muted)}.day label{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted)}.audit{overflow:auto;border:1px solid var(--line);border-radius:var(--radius)}table{border-collapse:collapse;width:100%;min-width:820px;background:white}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--surface);font-size:14px}.level{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:999px;color:white;font-weight:800}.level.a{background:var(--danger)}.level.b{background:var(--warn)}.level.c{background:var(--ok)}.boundary{background:var(--primary-dark);color:white}.boundary .section-head p,.boundary p,.boundary li{color:oklch(0.9 0.02 200)}.boundary .panel{background:oklch(1 0 0 / .08);border-color:oklch(1 0 0 / .18)}footer{padding:30px clamp(22px,6vw,72px);background:var(--ink);color:white}footer p{max-width:980px;margin:0;color:oklch(0.88 0.01 210)}@media(max-width:900px){.shell{display:block}.side{position:relative;top:0;height:auto;border-right:0;border-bottom:1px solid var(--line)}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid,.split,.case{grid-template-columns:1fr}.diagram{min-height:auto}.section-head{display:block}.section-head p{margin-top:8px}}@media(max-width:520px){.nav{grid-template-columns:1fr}.hero{padding-top:44px}.hero h1{font-size:38px}section{padding-top:38px;padding-bottom:38px}.case{padding:15px}}
+.resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}.resource-group{border:1px solid var(--line);border-radius:var(--radius);background:white;padding:16px}.resource-group h3{margin:0 0 4px}.folder{margin:0 0 12px;color:var(--muted);font-size:13px}.resource-link{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none}.resource-link span{font-weight:650}.resource-link small{color:var(--primary);font-weight:800;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="notice">本课件为 399 Codex 陪跑课学员学习版，仅用于个人学习和课堂练习。已删除内部商业产品资料、真实后台配置、用户数据和正在售卖产品的核心内容。请勿二次售卖、搬运或包装成自己的课程。</div>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">399 Codex 陪跑课</div>
+    <p class="byline">禾叶Liz 出品</p>
+    <p>学员版公开课件 · 已脱敏 · 不含正在售卖产品原件</p>
+    <nav class="nav">
+      <a href="#m1">1. Codex 能做什么</a>
+      <a href="#m2">2. 想法到小工具</a>
+      <a href="#m3">3. 碎碎念案例</a>
+      <a href="#m4">4. 知识库案例</a>
+      <a href="#m5">5. 通用指令库</a>
+      <a href="#m6">6. 7 天作业</a>
+      <a href="#resources">资料库下载</a>
+      <a href="#boundary">版权边界</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="label">学员版已脱敏</span>
+          <h1>399 Codex 陪跑课｜学员版课件</h1>
+          <p class="subtitle">从一个想法，到一个能打开、能使用、能继续迭代的网页小工具</p>
+          <div class="hero-note">这份课件是学员学习版，已经删除内部商业资料、真实链接、后台配置、用户数据和正在售卖产品的核心内容。保留的是方法、流程、案例、通用指令和作业。</div>
+        </div>
+        <div class="diagram" aria-label="课程路线图">
+          <div class="flow"><div><b>想法</b><span>说清楚问题</span></div><div><b>拆解</b><span>页面 / 输入 / 输出</span></div><div><b>第一版</b><span>能打开能使用</span></div><div><b>反馈</b><span>UI、bug、功能</span></div><div><b>沉淀</b><span>README、复盘、上线</span></div></div>
+        </div>
+      </div>
+    </header>
+
+    <section id="m1"><div class="section-inner"><div class="section-head"><h2>模块 1：Codex 能帮你做什么</h2><p>Codex 不是魔法，它更像一个会读项目文件、会改网页、会帮你跑检查的执行搭档。</p></div><div class="split"><div class="panel"><h3>ChatGPT 和 Codex 分工</h3><ul><li>ChatGPT：帮你梳理想法、整理需求、改表达。</li><li>Codex：帮你把需求落成页面、工具、说明和检查记录。</li><li>你：负责讲清楚场景、判断结果、给具体反馈。</li></ul></div><div class="panel"><h3>第一版先跑通</h3><p>不会代码也可以开始，但不要一开始追求完美。先做一个能打开、能点击、能输出结果的小版本，再逐步加样式、保存、复制、筛选和部署。</p></div></div></div></section>
+
+    <section id="m2"><div class="section-inner"><div class="section-head"><h2>模块 2：从想法到网页小工具</h2><p>公开版只保留小工具案例的通用过程，不保留任何正在售卖产品的完整结构。</p></div><div class="steps"><div class="step"><span>1</span><h3>找痛点</h3><p>从真实重复工作开始，而不是从“我要做一个很厉害的系统”开始。</p></div><div class="step"><span>2</span><h3>拆页面</h3><p>把需求拆成标题、输入区、操作按钮、结果区和说明区。</p></div><div class="step"><span>3</span><h3>做第一版</h3><p>先做静态页面或本地小工具，能跑通就进入反馈。</p></div><div class="step"><span>4</span><h3>具体反馈</h3><p>不要只说“不好看”，要指出拥挤、层级、按钮、颜色、手机端问题。</p></div><div class="step"><span>5</span><h3>加功能</h3><p>一次只加一个真实功能，例如保存、复制、筛选、统计或导出。</p></div><div class="step"><span>6</span><h3>测试部署</h3><p>上线前检查手机端、按钮、数据、说明文档和隐私内容。</p></div></div></div></section>
+
+    <section id="m3"><div class="section-inner"><div class="section-head"><h2>模块 3：碎碎念 / 日记 / 个人工具案例</h2><p>保留“从生活念头到个人工具”的学习价值，删除真实链接、后端配置、具体供应商和内部路径。</p></div><div class="case-list"><article class="case"><strong>碎碎念变工具</strong><p>把随手记录、情绪、待办和复盘整理成一个小页面。第一版不用复杂，只要能写、能看、能回顾。</p></article><article class="case"><strong>AI 朋友式反馈</strong><p>如果 AI 说话太假、太鸡汤、太模板，就提供真实样本，让它学习你的语气边界。</p></article><article class="case"><strong>好指令 vs 坏指令</strong><p>坏指令只说“帮我优化”。好指令会说明目标、语气、不要什么、输出格式和判断标准。</p></article></div></div></section>
+
+    <section id="m4"><div class="section-inner"><div class="section-head"><h2>模块 4：个人知识库 / 第二大脑案例</h2><p>知识库不是玄学，而是让你的资料、问题、项目记录和想法能被 AI 继续调用。</p></div><div class="split"><div class="panel"><h3>5 个最小文件夹</h3><ul><li>00_inbox：先接住所有原始资料。</li><li>01_profile：我是谁，我做什么，我的表达偏好。</li><li>02_cases：项目、客户问题、作品和案例。</li><li>03_prompts：自己验证过的通用指令。</li><li>04_reviews：复盘、踩坑、下次改进。</li></ul></div><div class="panel"><h3>AI 说明书</h3><p>给 AI 的资料不是越多越好，而是越清楚越好。你可以写一份“AI 说明书”：我的身份、目标、风格、禁区、常用输出和检查标准。</p></div></div></div></section>
+
+    <section id="m5"><div class="section-inner"><div class="section-head"><h2>模块 5：通用 Codex 指令库</h2><p>以下指令都已改成通用版，不包含商业产品专用 Prompt。点击按钮可以复制。</p></div><div class="prompt-grid"><article class="prompt-item"><div><strong>写清楚需求</strong><button class="copy" data-copy="我想做一个【给谁用】的网页小工具。
+它要解决的问题是：【具体痛点】。
+第一版只需要做到：【最小可用功能】。
+请先不要追求复杂效果，先帮我拆成页面结构、输入内容、按钮动作和最终输出。">复制</button></div><pre>我想做一个【给谁用】的网页小工具。
+它要解决的问题是：【具体痛点】。
+第一版只需要做到：【最小可用功能】。
+请先不要追求复杂效果，先帮我拆成页面结构、输入内容、按钮动作和最终输出。</pre></article>
+<article class="prompt-item"><div><strong>让 Codex 先读项目结构</strong><button class="copy" data-copy="请先阅读当前项目结构和主要文件。
+不要立刻修改代码。
+请告诉我：
+1. 这个项目现在有哪些页面和文件
+2. 主要逻辑在哪里
+3. 如果我要改【目标功能】，最可能需要动哪些地方
+4. 修改前有什么风险">复制</button></div><pre>请先阅读当前项目结构和主要文件。
+不要立刻修改代码。
+请告诉我：
+1. 这个项目现在有哪些页面和文件
+2. 主要逻辑在哪里
+3. 如果我要改【目标功能】，最可能需要动哪些地方
+4. 修改前有什么风险</pre></article>
+<article class="prompt-item"><div><strong>修改 UI</strong><button class="copy" data-copy="这个页面功能方向是对的，但视觉不够适合【使用场景】。
+请帮我调整：
+1. 信息层级更清楚
+2. 手机端更好读
+3. 按钮和输入框更像可用工具
+4. 不要改变现有核心功能">复制</button></div><pre>这个页面功能方向是对的，但视觉不够适合【使用场景】。
+请帮我调整：
+1. 信息层级更清楚
+2. 手机端更好读
+3. 按钮和输入框更像可用工具
+4. 不要改变现有核心功能</pre></article>
+<article class="prompt-item"><div><strong>修复 bug</strong><button class="copy" data-copy="我发现一个 bug：
+现象：【具体描述】
+我期望：【正确表现】
+复现步骤：
+1. 打开页面
+2. 点击 / 输入【动作】
+3. 出现【问题】
+请先定位原因，再给我最小修改方案。">复制</button></div><pre>我发现一个 bug：
+现象：【具体描述】
+我期望：【正确表现】
+复现步骤：
+1. 打开页面
+2. 点击 / 输入【动作】
+3. 出现【问题】
+请先定位原因，再给我最小修改方案。</pre></article>
+<article class="prompt-item"><div><strong>部署前检查</strong><button class="copy" data-copy="请帮我做上线前检查：
+1. 手机端有没有横向溢出
+2. 按钮是否都能点击
+3. 输入内容刷新后是否会丢失
+4. 页面里有没有真实链接、个人信息或内部路径
+5. README 是否说明了怎么打开和维护">复制</button></div><pre>请帮我做上线前检查：
+1. 手机端有没有横向溢出
+2. 按钮是否都能点击
+3. 输入内容刷新后是否会丢失
+4. 页面里有没有真实链接、个人信息或内部路径
+5. README 是否说明了怎么打开和维护</pre></article>
+<article class="prompt-item"><div><strong>生成 README</strong><button class="copy" data-copy="请根据当前项目生成 README。
+请写清楚：
+项目用途、如何本地打开、主要文件说明、可修改的位置、已知限制、下一步可以加什么功能。
+语言要让非程序员也能看懂。">复制</button></div><pre>请根据当前项目生成 README。
+请写清楚：
+项目用途、如何本地打开、主要文件说明、可修改的位置、已知限制、下一步可以加什么功能。
+语言要让非程序员也能看懂。</pre></article>
+<article class="prompt-item"><div><strong>导入资料做知识库</strong><button class="copy" data-copy="请把下面资料整理成我的知识库素材。
+要求：
+1. 先保留原话
+2. 再提炼成观点
+3. 标记适合放入哪个文件夹
+4. 给出以后可以问 AI 的 3 个问题
+资料如下：
+【粘贴你的原始内容】">复制</button></div><pre>请把下面资料整理成我的知识库素材。
+要求：
+1. 先保留原话
+2. 再提炼成观点
+3. 标记适合放入哪个文件夹
+4. 给出以后可以问 AI 的 3 个问题
+资料如下：
+【粘贴你的原始内容】</pre></article>
+<article class="prompt-item"><div><strong>生成自己的小工具</strong><button class="copy" data-copy="我想把一个重复工作做成网页小工具。
+我的重复工作是：【描述】。
+现在手动步骤是：【步骤】。
+请帮我设计第一版：
+1. 页面需要哪些输入
+2. 点击按钮后发生什么
+3. 输出结果是什么
+4. 哪些功能先不要做">复制</button></div><pre>我想把一个重复工作做成网页小工具。
+我的重复工作是：【描述】。
+现在手动步骤是：【步骤】。
+请帮我设计第一版：
+1. 页面需要哪些输入
+2. 点击按钮后发生什么
+3. 输出结果是什么
+4. 哪些功能先不要做</pre></article></div></div></section>
+
+    <section id="m6"><div class="section-inner"><div class="section-head"><h2>模块 6：7 天学员作业</h2><p>7 天不是为了做大项目，而是让每个人做出一个自己的小工具。</p></div><div class="days"><article class="day"><span>第 1 天</span><h3>写出一个想做的小工具</h3><p>用一句话说明你帮谁、解决什么问题、第一版做到哪里就算成功。</p><label><input type="checkbox"> 我完成了今天的任务</label></article>
+<article class="day"><span>第 2 天</span><h3>让 ChatGPT 帮你拆需求</h3><p>把想法拆成页面、输入、按钮、输出和不做什么。</p><label><input type="checkbox"> 我完成了今天的任务</label></article>
+<article class="day"><span>第 3 天</span><h3>让 Codex 做第一版页面</h3><p>先做能打开、能点击、能看到结果的最小版本。</p><label><input type="checkbox"> 我完成了今天的任务</label></article>
+<article class="day"><span>第 4 天</span><h3>根据反馈修改 UI</h3><p>把“不好看”翻译成具体反馈：拥挤、层级乱、按钮不明显、手机不好读。</p><label><input type="checkbox"> 我完成了今天的任务</label></article>
+<article class="day"><span>第 5 天</span><h3>加一个真实功能</h3><p>只加一个最有用的功能，例如保存、复制、筛选、统计或导出。</p><label><input type="checkbox"> 我完成了今天的任务</label></article>
+<article class="day"><span>第 6 天</span><h3>测试、修 bug、写说明</h3><p>列复现步骤，让 Codex 定位问题，并生成 README。</p><label><input type="checkbox"> 我完成了今天的任务</label></article>
+<article class="day"><span>第 7 天</span><h3>部署上线并写复盘</h3><p>拿到可打开链接，写下做对了什么、哪里卡住、下一版改什么。</p><label><input type="checkbox"> 我完成了今天的任务</label></article></div></div></section>
+
+    <section id="resources"><div class="section-inner"><div class="section-head"><h2>资料库：按文件夹归类</h2><p>这些是当前文件夹里可放给学员的资料入口。A 类商业产品原文未放入资料库。</p></div><div class="resource-grid"><article class="resource-group"><h3>Codex 说明书</h3><p class="folder">codex说明书</p><div><a class="resource-link" href="resources/codex%E8%AF%B4%E6%98%8E%E4%B9%A6/codex_photographer_courseware.html" target="_blank" rel="noopener"><span>Codex 摄影师基础操作扫盲课件</span><small>打开课件</small></a></div></article><article class="resource-group"><h3>Skill 安装包</h3><p class="folder">skill</p><div><a class="resource-link" href="resources/skill/Liz_Codex_Skills_%E5%AD%A6%E5%91%98%E5%AE%89%E8%A3%85%E5%8C%85_v1.zip" target="_blank" rel="noopener"><span>Liz Codex Skills 学员安装包</span><small>下载 zip</small></a></div></article><article class="resource-group"><h3>婚礼小程序</h3><p class="folder">婚礼小程序</p><div><a class="resource-link" href="resources/%E5%A9%9A%E7%A4%BC%E5%B0%8F%E7%A8%8B%E5%BA%8F/wedding-widget-course-review.html" target="_blank" rel="noopener"><span>婚礼小组件课程复盘</span><small>打开课件</small></a></div></article><article class="resource-group"><h3>抖音 Skill</h3><p class="folder">抖音skill</p><div><a class="resource-link" href="resources/%E6%8A%96%E9%9F%B3skill/douyin-skill-codex-review-courseware.html" target="_blank" rel="noopener"><span>抖音 Skill 与 Codex 复盘课件</span><small>打开课件</small></a></div></article><article class="resource-group"><h3>知识库搭建</h3><p class="folder">知识库搭建</p><div><a class="resource-link" href="resources/%E7%9F%A5%E8%AF%86%E5%BA%93%E6%90%AD%E5%BB%BA/liz-knowledgebase-v4-dark-story-website.html" target="_blank" rel="noopener"><span>Liz 知识库故事版</span><small>打开课件</small></a><a class="resource-link" href="resources/%E7%9F%A5%E8%AF%86%E5%BA%93%E6%90%AD%E5%BB%BA/%E6%91%84%E5%BD%B1%E5%B8%88Obsidian_Codex%E7%9F%A5%E8%AF%86%E5%BA%93%E4%BB%8B%E7%BB%8D%E9%A1%B5.html" target="_blank" rel="noopener"><span>摄影师 Obsidian + Codex 知识库介绍页</span><small>打开课件</small></a></div></article><article class="resource-group"><h3>碎碎念日记</h3><p class="folder">碎碎念日记</p><div><a class="resource-link" href="resources/%E7%A2%8E%E7%A2%8E%E5%BF%B5%E6%97%A5%E8%AE%B0/personal-diary-complete-knowledge-courseware.html" target="_blank" rel="noopener"><span>Liz Diary 核心案例课件</span><small>打开课件</small></a></div></article></div></div></section>
+
+    <section id="boundary" class="boundary"><div class="section-inner"><div class="section-head"><h2>版权和使用边界</h2><p>本课件为 399 Codex 陪跑课学员学习版，仅用于个人学习和课堂练习。已删除内部商业产品资料、真实后台配置、用户数据和正在售卖产品的核心内容。请勿二次售卖、搬运或包装成自己的课程。</p></div><div class="split"><div class="panel"><h3>可以学习</h3><ul><li>方法论、流程和踩坑经验</li><li>如何说清楚需求</li><li>如何让 Codex 做第一版</li><li>如何测试和复盘自己的工具</li></ul></div><div class="panel"><h3>不要复制</h3><ul><li>不要复刻老师的商业产品</li><li>不要二次售卖课件</li><li>不要把案例包装成自己的课程</li><li>不要把内部资料外传</li></ul></div></div></div></section>
+
+    <footer><p>本课件为 399 Codex 陪跑课学员学习版，仅用于个人学习和课堂练习。已删除内部商业产品资料、真实后台配置、用户数据和正在售卖产品的核心内容。请勿二次售卖、搬运或包装成自己的课程。</p></footer>
+  </main>
+</div>
+<script>
+async function copyText(text){
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.left = '-9999px';
+  document.body.appendChild(area);
+  area.select();
+  const ok = document.execCommand('copy');
+  area.remove();
+  return ok;
+}
+document.querySelectorAll('.copy').forEach(btn=>{btn.addEventListener('click',async()=>{const old=btn.textContent;try{const ok=await copyText(btn.dataset.copy);btn.textContent=ok?'已复制':'手动复制';setTimeout(()=>btn.textContent=old,1200)}catch(e){btn.textContent='手动复制';setTimeout(()=>btn.textContent=old,1200)}})});
+</script>
+</body>
+</html>

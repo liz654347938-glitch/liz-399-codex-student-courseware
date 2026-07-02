@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>摄影师为什么需要 Obsidian + Codex 知识库</title>
+  <style>
+    :root {
+      --ink: #24211d;
+      --muted: #6f6860;
+      --line: #ded8cf;
+      --paper: #faf8f4;
+      --panel: #ffffff;
+      --soft: #f1ece4;
+      --green: #2f6958;
+      --blue: #315f86;
+      --red: #9d5544;
+      --gold: #af7c2c;
+      --shadow: 0 18px 45px rgba(45, 38, 30, .10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 0 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--panel);
+      box-shadow: 0 8px 22px rgba(45, 38, 30, .07);
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+    }
+
+    .nav a:hover {
+      background: var(--panel);
+      border-color: var(--line);
+    }
+
+    .hero {
+      min-height: calc(100vh - 86px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(340px, .98fr);
+      gap: 28px;
+      align-items: center;
+      padding-bottom: 32px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--green);
+      font-weight: 700;
+      padding: 6px 10px;
+      border: 1px solid #c7d7cf;
+      background: #eef5f1;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5.4vw, 70px);
+      line-height: 1.05;
+      letter-spacing: 0;
+      margin: 0 0 18px;
+      max-width: 860px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 0 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      border-radius: 8px;
+      padding: 12px 15px;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .button.secondary {
+      background: var(--panel);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .button:hover { transform: translateY(-1px); }
+
+    .workspace-visual {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .visual-top {
+      height: 42px;
+      background: #2c2925;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d66c58;
+    }
+
+    .dot:nth-child(2) { background: #d7ad45; }
+    .dot:nth-child(3) { background: #62a77e; }
+
+    .visual-body {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      min-height: 460px;
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--line);
+      background: #f5f2ed;
+      padding: 16px 12px;
+    }
+
+    .folder {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 7px 8px;
+      border-radius: 7px;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .folder.active {
+      background: #e5eee8;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .note-area {
+      padding: 18px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 14px;
+      background:
+        linear-gradient(#fff, #fff) padding-box;
+    }
+
+    .note-title {
+      font-size: 18px;
+      font-weight: 850;
+      margin-bottom: 4px;
+    }
+
+    .note-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pipeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .pipe-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .pipe-row strong {
+      font-size: 13px;
+      color: var(--green);
+    }
+
+    .pipe-row span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .output-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mini {
+      border-radius: 8px;
+      background: var(--soft);
+      padding: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 64px;
+    }
+
+    section {
+      padding: 62px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(26px, 3.4vw, 42px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 480px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      min-height: 180px;
+    }
+
+    .card b {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .plain-panel {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .step:before {
+      content: counter(step);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .step b {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .bad { border-top: 4px solid var(--red); }
+    .good { border-top: 4px solid var(--green); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .tab.active {
+      color: #fff;
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .demo-box {
+      background: #2c2925;
+      color: #f8f3eb;
+      border-radius: 8px;
+      padding: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .copy-row span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer {
+      padding: 34px 0 48px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .quote {
+      font-size: clamp(22px, 3vw, 36px);
+      line-height: 1.25;
+      font-weight: 850;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .split,
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 20px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 10px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell { padding: 16px; }
+      .topbar { align-items: flex-start; }
+      .nav { display: none; }
+      .visual-body { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .output-strip { grid-template-columns: 1fr; }
+      .pipe-row { grid-template-columns: 1fr; }
+      .hero-actions .button { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">LZ</div>
+        <div>
+          <strong>摄影师的 AI 第二大脑</strong>
+          <span>Obsidian + Codex 知识库入门说明</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#what">是什么</a>
+        <a href="#why">有什么用</a>
+        <a href="#how">怎么搭</a>
+        <a href="#prompt">指令</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div>
+          <div class="eyebrow">给摄影师看的知识库解释</div>
+          <h1>不是学软件，是给你的经验装一个会干活的脑子。</h1>
+          <p>
+            Obsidian 像一个本地资料房间，Codex 像一个能读资料、整理资料、帮你写内容和推进项目的助手。
+            两个放在一起，摄影师每天的碎碎念、客户问题、谈单经验、作品复盘、内容灵感，都不会再散掉。
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#what">先看它是什么</a>
+            <a class="button secondary" href="#prompt">拿走可复制指令</a>
+          </div>
+        </div>
+
+        <div class="workspace-visual" aria-label="Obsidian 和 Codex 工作流示意图">
+          <div class="visual-top">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="visual-body">
+            <aside class="sidebar">
+              <div class="folder active">00 临时想法</div>
+              <div class="folder">01 正在做的事</div>
+              <div class="folder">04 要发出去的内容</div>
+              <div class="folder">07 想清楚的观点</div>
+              <div class="folder">08 可以拿出去讲的话</div>
+              <div class="folder">09 用户真实问题</div>
+              <div class="folder">12 给 AI 读的说明书</div>
+            </aside>
+            <div class="note-area">
+              <div>
+                <div class="note-title">客户说“你们价格有点贵”</div>
+                <div class="note-subtitle">Codex 正在把一条真实问题整理成资产</div>
+              </div>
+              <div class="pipeline">
+                <div class="pipe-row">
+                  <strong>先保存</strong>
+                  <span>保留客户原话，放进用户真实问题，不急着写漂亮总结。</span>
+                </div>
+                <div class="pipe-row">
+                  <strong>再提炼</strong>
+                  <span>客户不是只嫌贵，可能是没看懂服务价值、套餐差异和现场保障。</span>
+                </div>
+                <div class="pipe-row">
+                  <strong>再输出</strong>
+                  <span>生成微信回复、朋友圈解释、小红书选题和谈单复盘。</span>
+                </div>
+              </div>
+              <div class="output-strip">
+                <div class="mini">微信回复</div>
+                <div class="mini">朋友圈文案</div>
+                <div class="mini">课程案例</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="what">
+        <div class="section-head">
+          <h2>先别怕，知识库没有那么玄。</h2>
+          <p>小白先把它理解成一个“会被 AI 读取的资料房间”。你每天把东西放进去，AI 才能越来越懂你。</p>
+        </div>
+
+        <div class="comparison">
+          <div class="plain-panel bad">
+            <h3>普通文件夹</h3>
+            <p>只是放文件。你不翻，它就躺在那里。客户问题、灵感、复盘、文案全部散着，下一次还是从零开始。</p>
+          </div>
+          <div class="plain-panel good">
+            <h3>Obsidian + Codex 知识库</h3>
+            <p>先存原话，再让 Codex 帮你分类、提炼、关联、生成内容。它不是替你思考，是帮你把自己的东西用起来。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="why">
+        <div class="section-head">
+          <h2>对摄影师来说，它能干嘛？</h2>
+          <p>摄影师真正缺的往往不是素材，而是把经验、客户问题、作品复盘和表达系统化。</p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <b>接住碎碎念</b>
+            <p>你突然想到“AI 让我不是只能做摄影师了”，先丢进去。Codex 可以帮你变成观点、口播、朋友圈和课程开场。</p>
+          </div>
+          <div class="card">
+            <b>整理客户问题</b>
+            <p>客户问贵不贵、怎么选套餐、为什么要双机位，这些都不是麻烦，是你的销售话术和内容选题来源。</p>
+          </div>
+          <div class="card">
+            <b>复用谈单经验</b>
+            <p>你线下很会说，但线上容易说不清。知识库可以把你的真实经验整理成可复制的微信回复。</p>
+          </div>
+          <div class="card">
+            <b>生成内容选题</b>
+            <p>朋友圈、小红书、抖音不用每次硬想。你可以从用户问题、拍摄复盘、客户反馈里长出选题。</p>
+          </div>
+          <div class="card">
+            <b>沉淀学员案例</b>
+            <p>一次 1v1 梳理、一次学员成果、一次工具搭建，都可以变成下次课程的案例和模板。</p>
+          </div>
+          <div class="card">
+            <b>做自己的 AI 助手</b>
+            <p>把“我是谁、我做什么、我的风格、我的业务资料”放进去，Codex 才能写得更像你，而不是通用客服。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="section-head">
+          <h2>Obsidian 和 Codex 怎么配合？</h2>
+          <p>你可以把 Obsidian 当资料房间，把 Codex 当整理师。你负责提供真实材料，它负责帮你加工成能用的东西。</p>
+        </div>
+
+        <div class="split">
+          <div class="quote">
+            不是先整理得很完美，才开始用。<br />
+            是先把真实内容放进来，再让它慢慢长出系统。
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div>
+                <b>先记录</b>
+                <span>手机备忘录、截图、碎碎念网页、聊天记录都可以。重点是先接住。</span>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <b>放进 Obsidian</b>
+                <span>Obsidian 负责保存你的 Markdown 文件，它像一个本地资料房间。</span>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <b>让 Codex 读取</b>
+                <span>Codex 读取你的资料，知道你是谁、你做什么、你的客户常问什么。</span>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <b>生成可用结果</b>
+                <span>输出朋友圈、口播、小红书、销售回复、课程案例、产品建议。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>摄影师最适合先放什么？</h2>
+          <p>别一上来追求完整。先放最常用、最能变现、最能复用的内容。</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="内容分类">
+          <button class="tab active" data-tab="tab-1">客户问题</button>
+          <button class="tab" data-tab="tab-2">拍摄复盘</button>
+          <button class="tab" data-tab="tab-3">内容灵感</button>
+          <button class="tab" data-tab="tab-4">个人资料</button>
+        </div>
+
+        <div class="plain-panel tab-panel active" id="tab-1">
+          <h3>客户问题</h3>
+          <p>比如：“你们为什么比别人贵？”“单机位够不够？”“什么时候出片？”“能不能指定摄影师？”</p>
+          <p>这些问题可以变成微信回复、成交话术、朋友圈解释、小红书选题。</p>
+        </div>
+        <div class="plain-panel tab-panel" id="tab-2">
+          <h3>拍摄复盘</h3>
+          <p>每场拍完记录：这场哪里顺、哪里卡、客户为什么满意、现场出现什么问题。</p>
+          <p>它以后可以变成服务流程、团队培训、作品说明和客户沟通素材。</p>
+        </div>
+        <div class="plain-panel tab-panel" id="tab-3">
+          <h3>内容灵感</h3>
+          <p>你突然冒出来的一句话，不要嫌乱。先丢进 Inbox。Codex 可以帮你变成原子观点、知识卡片、口播稿。</p>
+        </div>
+        <div class="plain-panel tab-panel" id="tab-4">
+          <h3>个人资料</h3>
+          <p>把“我是谁、我的业务、我的表达风格、我的价格、我的客户、我的不喜欢”写进去。</p>
+          <p>Codex 以后帮你写东西时，才不会像一个陌生客服。</p>
+        </div>
+      </section>
+
+      <section id="prompt">
+        <div class="section-head">
+          <h2>可以直接复制给 Codex 的指令</h2>
+          <p>你不用会写复杂 prompt，先把这条用起来就行。</p>
+        </div>
+
+        <div class="plain-panel">
+          <div class="copy-row">
+            <span>整理一段碎碎念或客户问题</span>
+            <button class="button secondary" id="copyBtn" type="button">复制指令</button>
+          </div>
+          <pre class="demo-box" id="promptText">请把下面这段原始内容整理成我的知识库资产。
+
+要求：
+1. 保留我的原话；
+2. 判断内容类型；
+3. 提炼核心观点；
+4. 判断可以变成什么资产；
+5. 建议保存位置；
+6. 如果适合发内容，生成朋友圈/小红书/口播；
+7. 给我下一步行动。
+
+原始内容：</pre>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>最重要的一句话</h2>
+          <p>如果学员只记住一个核心，就记住这个。</p>
+        </div>
+        <div class="quote">
+          知识库不是让你变成另一个人，而是让你过去的经验、现在的想法、客户的问题和未来的项目，终于能被 AI 读懂并继续使用。
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      适合用于：摄影师 AI 课件、Codex 小班开场、Obsidian 知识库产品说明、1v1 咨询介绍页。
+    </footer>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const panels = document.querySelectorAll(".tab-panel");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((item) => item.classList.remove("active"));
+        panels.forEach((panel) => panel.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+      });
+    });
+
+    const copyBtn = document.getElementById("copyBtn");
+    const promptText = document.getElementById("promptText");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(promptText.innerText);
+        copyBtn.innerText = "已复制";
+        setTimeout(() => (copyBtn.innerText = "复制指令"), 1200);
+      } catch (error) {
+        copyBtn.innerText = "手动复制";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Codex 摄影师基础操作扫盲课件</title>
+  <style>
+    @page { size: A4 landscape; margin: 0; }
+    :root {
+      --bg: #050816;
+      --panel: rgba(11, 21, 44, 0.76);
+      --panel-2: rgba(17, 37, 74, 0.60);
+      --line: rgba(83, 230, 255, 0.28);
+      --line-soft: rgba(83, 230, 255, 0.14);
+      --text: #eaf7ff;
+      --muted: #9dbbd1;
+      --cyan: #54e6ff;
+      --violet: #8f7cff;
+      --green: #66ffc6;
+      --amber: #ffd166;
+      --pink: #ff69d2;
+      --danger: #ff6b8a;
+      --shadow: 0 0 22px rgba(84, 230, 255, 0.18), 0 0 70px rgba(143, 124, 255, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #030510; color: var(--text); }
+    body {
+      font-family: "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      line-height: 1.35;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .deck { width: 297mm; margin: 0 auto; }
+    .slide {
+      position: relative;
+      width: 297mm;
+      height: 210mm;
+      overflow: hidden;
+      padding: 13mm 17mm 11mm 17mm;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(84, 230, 255, 0.23), transparent 29%),
+        radial-gradient(circle at 86% 14%, rgba(143, 124, 255, 0.26), transparent 29%),
+        radial-gradient(circle at 72% 84%, rgba(255, 105, 210, 0.13), transparent 30%),
+        linear-gradient(135deg, #040715 0%, #07142b 48%, #040815 100%);
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(84, 230, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(84, 230, 255, 0.07) 1px, transparent 1px);
+      background-size: 12mm 12mm;
+      mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.85), transparent 76%);
+      pointer-events: none;
+    }
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 5mm;
+      border: 1px solid rgba(84, 230, 255, 0.18);
+      box-shadow: inset 0 0 55px rgba(84, 230, 255, 0.06);
+      pointer-events: none;
+    }
+    .corner { position: absolute; width: 16mm; height: 16mm; border-color: rgba(84,230,255,.64); z-index: 4; }
+    .c1 { left: 7mm; top: 7mm; border-left: 1.5px solid; border-top: 1.5px solid; }
+    .c2 { right: 7mm; top: 7mm; border-right: 1.5px solid; border-top: 1.5px solid; }
+    .c3 { left: 7mm; bottom: 7mm; border-left: 1.5px solid; border-bottom: 1.5px solid; }
+    .c4 { right: 7mm; bottom: 7mm; border-right: 1.5px solid; border-bottom: 1.5px solid; }
+    .content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; }
+    .topline { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6mm; }
+    .brand { display: flex; align-items: center; gap: 2.6mm; }
+    .brand::before { content: ""; width: 4.5mm; height: 4.5mm; border-radius: 50%; border: 1px solid var(--cyan); box-shadow: 0 0 15px rgba(84,230,255,.55), inset 0 0 8px rgba(84,230,255,.3); }
+    .page { color: var(--cyan); font-weight: 700; letter-spacing: .12em; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 33pt; line-height: 1.05; letter-spacing: -0.04em; }
+    h2 { font-size: 24pt; line-height: 1.13; letter-spacing: -0.035em; }
+    h3 { font-size: 12.5pt; color: var(--cyan); margin-bottom: 2.2mm; }
+    .kicker { color: var(--green); font-size: 9pt; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 2.5mm; }
+    .sub { color: var(--muted); font-size: 12.5pt; max-width: 228mm; margin-top: 3mm; }
+    .hero { flex: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 12mm; align-items: center; }
+    .hero-title { position: relative; }
+    .hero-title .glow { color: var(--cyan); text-shadow: 0 0 18px rgba(84,230,255,.55); }
+    .hero-card { position: relative; min-height: 98mm; border: 1px solid var(--line); border-radius: 8mm; background: linear-gradient(140deg, rgba(11,25,52,.78), rgba(8,12,32,.56)); box-shadow: var(--shadow); padding: 9mm; overflow: hidden; }
+    .hero-card::before { content: ""; position: absolute; inset: -20mm; background: conic-gradient(from 110deg, transparent, rgba(84,230,255,.18), transparent, rgba(255,105,210,.12), transparent); animation: none; }
+    .lens { position: absolute; right: 12mm; bottom: 10mm; width: 58mm; height: 58mm; border-radius: 50%; border: 1px solid rgba(84,230,255,.42); box-shadow: 0 0 34px rgba(84,230,255,.2), inset 0 0 30px rgba(143,124,255,.18); }
+    .lens::before, .lens::after { content:""; position:absolute; border-radius:50%; inset:7mm; border: 1px solid rgba(143,124,255,.45); }
+    .lens::after { inset:18mm; background: radial-gradient(circle, rgba(84,230,255,.5), rgba(143,124,255,.12) 45%, transparent 63%); border-color: rgba(84,230,255,.6); }
+    .aperture { position:absolute; left:12mm; top:13mm; width:39mm; height:39mm; border-radius:50%; border:1px solid rgba(84,230,255,.35); opacity:.95; }
+    .aperture i { position:absolute; left:50%; top:50%; width:2px; height:18mm; background:linear-gradient(var(--cyan),transparent); transform-origin:0 0; opacity:.7; }
+    .aperture i:nth-child(1){transform:rotate(0deg)} .aperture i:nth-child(2){transform:rotate(45deg)} .aperture i:nth-child(3){transform:rotate(90deg)} .aperture i:nth-child(4){transform:rotate(135deg)} .aperture i:nth-child(5){transform:rotate(180deg)} .aperture i:nth-child(6){transform:rotate(225deg)} .aperture i:nth-child(7){transform:rotate(270deg)} .aperture i:nth-child(8){transform:rotate(315deg)}
+    .scanline { position:absolute; left:8mm; right:8mm; top:50%; height:1px; background:linear-gradient(90deg,transparent,var(--cyan),transparent); box-shadow: 0 0 18px rgba(84,230,255,.8); opacity:.7; }
+    .pillrow { display: flex; flex-wrap: wrap; gap: 2.5mm; margin-top: 6mm; }
+    .pill { border: 1px solid rgba(84,230,255,.34); color: #c9f7ff; background: rgba(84,230,255,.08); padding: 2mm 3.5mm; border-radius: 999px; font-size: 9pt; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5mm; flex: 1; align-content: stretch; margin-top: 7mm; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; flex: 1; align-content: stretch; margin-top: 7mm; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; flex: 1; align-content: stretch; margin-top: 6mm; }
+    .card { border: 1px solid var(--line-soft); border-radius: 5mm; background: linear-gradient(145deg, rgba(15,31,62,.68), rgba(7,14,31,.56)); box-shadow: 0 0 24px rgba(84,230,255,.07); padding: 5mm; position: relative; overflow: hidden; }
+    .card::before { content:""; position:absolute; left:0; top:0; right:0; height:1px; background:linear-gradient(90deg, transparent, rgba(84,230,255,.8), transparent); opacity:.7; }
+    .card h3 { font-size: 12pt; }
+    .card p, .card li { color: var(--muted); font-size: 9.6pt; }
+    .card.big p, .card.big li { font-size: 10.5pt; }
+    ul { margin: 0; padding-left: 1.15em; }
+    li { margin-bottom: 1.4mm; }
+    .num { display:inline-flex; width: 8mm; height: 8mm; align-items:center; justify-content:center; border: 1px solid var(--cyan); border-radius: 50%; color: var(--cyan); font-size: 8pt; margin-right: 2mm; box-shadow: 0 0 12px rgba(84,230,255,.28); }
+    .tag { display:inline-block; padding:1.2mm 2.5mm; border:1px solid rgba(102,255,198,.45); color:var(--green); border-radius:999px; font-size:8pt; margin-bottom:2mm; }
+    .badgood { display:grid; grid-template-columns: .85fr 1.15fr; gap:5mm; margin-top:7mm; }
+    .bad { border-color: rgba(255,107,138,.32); }
+    .bad h3 { color: var(--danger); }
+    .good { border-color: rgba(102,255,198,.32); }
+    .good h3 { color: var(--green); }
+    .quote { border-left: 3px solid var(--cyan); padding-left: 4mm; color: #d8f7ff; font-size: 13pt; line-height: 1.5; margin-top: 6mm; }
+    .promptbox { font-family: "Noto Sans CJK SC", "Microsoft YaHei", monospace; white-space: pre-wrap; color: #dbfbff; background: rgba(2, 10, 24, .72); border: 1px solid rgba(84,230,255,.22); border-radius: 4mm; padding: 4.2mm; font-size: 8.6pt; line-height: 1.42; box-shadow: inset 0 0 22px rgba(84,230,255,.06); }
+    .promptbox.large { font-size: 9.2pt; }
+    .promptbox.compact { font-size: 8.2pt; line-height: 1.35; }
+    .split { display:grid; grid-template-columns: 1fr 1fr; gap:6mm; flex: 1; margin-top: 7mm; }
+    .split37 { display:grid; grid-template-columns: .86fr 1.14fr; gap:6mm; flex: 1; margin-top: 7mm; }
+    .table { width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border:1px solid var(--line-soft); border-radius:5mm; font-size:8.8pt; color:var(--muted); }
+    .table th { color: var(--cyan); text-align:left; padding:3mm; background:rgba(84,230,255,.08); border-bottom:1px solid var(--line-soft); }
+    .table td { padding:2.5mm 3mm; border-bottom:1px solid rgba(84,230,255,.08); vertical-align:top; }
+    .table tr:last-child td { border-bottom:0; }
+    .flow { display:grid; grid-template-columns: repeat(6, 1fr); gap:3mm; margin-top:7mm; }
+    .step { position:relative; border:1px solid var(--line-soft); border-radius:4.5mm; padding:4mm 3mm; min-height:37mm; background:rgba(9,20,44,.65); }
+    .step strong { display:block; color:var(--cyan); font-size:18pt; line-height:1; margin-bottom:2mm; }
+    .step b { display:block; font-size:10pt; color:var(--text); margin-bottom:1.2mm; }
+    .step span { display:block; font-size:8.2pt; color:var(--muted); }
+    .note { margin-top:5mm; border:1px solid rgba(255,209,102,.32); border-radius:4mm; background:rgba(255,209,102,.08); padding:4mm; color:#ffe7a8; font-size:10.5pt; }
+    .footer { position:absolute; left:17mm; right:17mm; bottom:7mm; display:flex; justify-content:space-between; align-items:center; font-size:7.7pt; color:rgba(180,210,228,.58); z-index:5; letter-spacing:.06em; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .mini { font-size: 8.2pt !important; }
+    .large-text { font-size: 13.5pt; color: var(--text); }
+    .center { text-align:center; }
+    .photo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2.6mm; margin-top:5mm; }
+    .photo-tile { height:26mm; border:1px solid rgba(84,230,255,.22); border-radius:3mm; background: linear-gradient(135deg, rgba(84,230,255,.14), rgba(143,124,255,.12)), radial-gradient(circle at 35% 35%, rgba(255,255,255,.22), transparent 18%); position:relative; overflow:hidden; }
+    .photo-tile::after { content:""; position:absolute; left:0; right:0; bottom:0; height:42%; background:linear-gradient(transparent, rgba(0,0,0,.42)); }
+    .focus { position: absolute; inset: 18mm 23mm auto auto; width: 38mm; height: 28mm; border: 1px solid rgba(102,255,198,.55); opacity:.85; }
+    .focus::before, .focus::after { content:""; position:absolute; width:7mm; height:7mm; border-color: var(--green); }
+    .focus::before { left:-1px; top:-1px; border-left:2px solid; border-top:2px solid; }
+    .focus::after { right:-1px; bottom:-1px; border-right:2px solid; border-bottom:2px solid; }
+    .two-col-list { columns:2; column-gap:8mm; }
+    .tiny { font-size: 7.6pt !important; }
+    .source p { font-size:8.2pt; color:var(--muted); margin-bottom:2mm; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">CODEX FOR PHOTOGRAPHERS</div><div class="page">01 / 20</div></div>
+        <div class="hero">
+          <div class="hero-title">
+            <div class="kicker">摄影师专用扫盲课</div>
+            <h1>Codex 基础操作<br><span class="glow">摄影工作流版</span></h1>
+            <p class="sub">用摄影师听得懂的语言讲清楚：指令、Prompt、Skill、GitHub，以及如何生成作品集网页、客片小工具和拼图工具。</p>
+            <div class="pillrow">
+              <span class="pill">作品集网页</span><span class="pill">拼图小工具</span><span class="pill">选片工具</span><span class="pill">报价计算器</span><span class="pill">交付说明</span>
+            </div>
+            <p class="quote">从“我不会写代码”到“我能描述需求、生成工具、检查效果、持续迭代”。</p>
+          </div>
+          <div class="hero-card">
+            <div class="aperture"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="scanline"></div>
+            <div class="focus"></div>
+            <div class="lens"></div>
+            <div style="position:absolute;left:10mm;bottom:10mm;right:74mm;">
+              <h3>Instructor Edition</h3>
+              <p style="color:var(--muted);font-size:10.5pt;">适合直播带练：边讲概念，边让学员生成自己的摄影作品展示和实用小工具。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>Codex 摄影师基础操作扫盲课件</span><span>摄影师陪跑班</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">LEARNING OUTCOMES</div><div class="page">02 / 20</div></div>
+        <div class="kicker">这节课结束后</div>
+        <h2>摄影师要能做什么？</h2>
+        <p class="sub">不要求学员马上变成程序员，而是让他们把 Codex 当成“摄影工作室的数字助理”。</p>
+        <div class="grid4">
+          <div class="card big"><h3><span class="num">01</span>听懂概念</h3><p>知道指令、Prompt、Skill、GitHub 各自解决什么问题，能用摄影场景来理解。</p></div>
+          <div class="card big"><h3><span class="num">02</span>说清需求</h3><p>能把“帮我做个作品集”改成清楚、可执行、可验收的摄影项目需求。</p></div>
+          <div class="card big"><h3><span class="num">03</span>生成工具</h3><p>能生成作品集网页、拼图工具、客户选片工具、报价计算器和交付说明。</p></div>
+          <div class="card big"><h3><span class="num">04</span>检查迭代</h3><p>会预览页面、反馈问题、要求最小修改，不盲目接受 AI 的所有输出。</p></div>
+        </div>
+        <div class="note">核心态度：Codex 不是“自动出片神器”，而是“可协作的 AI 初级开发助理”。摄影师负责审美、客户场景和交付标准，Codex 负责帮你把工具做出来。</div>
+      </div>
+      <div class="footer"><span>讲师提示：用摄影师熟悉的“拍摄任务单 / 修片流程 / 交付标准”来类比。</span><span>02</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">WHAT IS CODEX</div><div class="page">03 / 20</div></div>
+        <div class="split37">
+          <div>
+            <div class="kicker">核心定位</div>
+            <h2>Codex 是什么？</h2>
+            <p class="sub">一句话：Codex 是面向软件开发的 AI 编程代理，可以围绕项目文件做计划、写代码、改代码、运行命令、解释问题。</p>
+            <p class="quote">给摄影师的翻译：它像一个“懂网页和工具开发的助理”，你给它拍摄业务场景，它帮你做可运行的网页和小工具。</p>
+          </div>
+          <div class="card" style="min-height:112mm;">
+            <h3>摄影师可以让它做什么？</h3>
+            <div class="photo-grid"><div class="photo-tile"></div><div class="photo-tile"></div><div class="photo-tile"></div><div class="photo-tile"></div><div class="photo-tile"></div><div class="photo-tile"></div></div>
+            <div class="grid2" style="margin-top:5mm;">
+              <div class="card"><h3>网页</h3><p>个人官网、作品集页、婚礼跟拍案例页、商业摄影服务页。</p></div>
+              <div class="card"><h3>小工具</h3><p>拼图、报价、选片、交付清单、拍摄日程、修图进度。</p></div>
+              <div class="card"><h3>文档</h3><p>客户说明、报价单、合同前须知、README、使用教程。</p></div>
+              <div class="card"><h3>修复</h3><p>按钮失效、图片比例错乱、手机端错位、数据无法保存。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>适合：摄影工作室的网页、小工具、脚本和交付说明。不适合：不检查就上线。</span><span>03</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">COURSE MAP</div><div class="page">04 / 20</div></div>
+        <div class="kicker">今天只讲 5 个东西</div>
+        <h2>4 个概念 + 1 套摄影生成操作</h2>
+        <div class="grid5" style="display:grid;grid-template-columns:repeat(5,1fr);gap:3.5mm;margin-top:7mm;">
+          <div class="card"><h3>指令</h3><p>你要 Codex 现在完成的拍摄业务动作。</p></div>
+          <div class="card"><h3>Prompt</h3><p>像创作简报一样，把背景、风格、功能讲完整。</p></div>
+          <div class="card"><h3>Skill</h3><p>把固定修片、交付、发片流程做成可复用 SOP。</p></div>
+          <div class="card"><h3>GitHub</h3><p>存网页工具、看版本、交作品链接的云端仓库。</p></div>
+          <div class="card"><h3>生成操作</h3><p>创建、预览、反馈、修复、保存、交付。</p></div>
+        </div>
+        <div class="split">
+          <div class="card bad"><h3>不要这样讲</h3><ul><li>一开始就讲 HTML/CSS/JS 语法体系</li><li>把 GitHub 讲成程序员专属网站</li><li>让学员先装一堆复杂依赖</li><li>拿和摄影无关的待办清单做主案例</li></ul></div>
+          <div class="card good"><h3>要这样讲</h3><ul><li>围绕摄影工作动作讲</li><li>怎么生成作品集和拼图</li><li>怎么做客片选片与报价工具</li><li>怎么检查图片比例、手机端和客户体验</li></ul></div>
+        </div>
+      </div>
+      <div class="footer"><span>结构：先打地基，再演示摄影师能马上用的生成项目。</span><span>04</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">CONCEPT 01</div><div class="page">05 / 20</div></div>
+        <div class="kicker">01 - Instruction 指令</div>
+        <h2>指令：你让 Codex 立刻执行的动作</h2>
+        <p class="sub">指令不是闲聊，而是下任务。摄影师的好指令通常包含：拍摄场景、要做的工具、视觉风格、功能边界和验收标准。</p>
+        <div class="badgood">
+          <div class="card bad"><h3>模糊指令</h3><div class="promptbox">帮我做一个摄影网站。</div><p style="margin-top:4mm;">问题：不知道是哪类摄影、给谁看、几页、什么风格、有没有作品分类、需不需要预约表单。</p></div>
+          <div class="card good"><h3>清楚指令</h3><div class="promptbox large">请用 HTML/CSS/JS 做一个中文摄影师作品集首页。
+
+类型：人像写真 + 情绪纪实。
+页面模块：首页大图、作品分类、精选案例、服务套餐、客户评价、预约按钮。
+风格：高级黑、胶片感、留白多，手机端友好。
+要求：先给文件结构和实现计划，等我确认后再写代码。</div></div>
+        </div>
+        <div class="note">课堂动作：让学员把“帮我做个东西”改写成“帮我做一个摄影师可交付的工具或网页”。</div>
+      </div>
+      <div class="footer"><span>关键词：动作 + 对象 + 场景 + 风格 + 验收。</span><span>05</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">INSTRUCTION TEMPLATE</div><div class="page">06 / 20</div></div>
+        <div class="kicker">摄影师指令四段式</div>
+        <h2>场景 + 产物 + 限制 + 验收</h2>
+        <div class="grid4">
+          <div class="card"><h3>场</h3><p><b>场景</b><br>婚礼跟拍、儿童摄影、商业产品、人像写真、旅拍、活动跟拍。</p></div>
+          <div class="card"><h3>物</h3><p><b>产物</b><br>作品集页、拼图工具、选片工具、报价计算器、拍摄清单。</p></div>
+          <div class="card"><h3>限</h3><p><b>限制</b><br>只用前端；图片不上传服务器；不要复杂框架；不要重写全项目。</p></div>
+          <div class="card"><h3>验</h3><p><b>验收</b><br>手机端正常；图片比例不变形；按钮能用；刷新后数据保留。</p></div>
+        </div>
+        <div class="split">
+          <div class="card"><h3>课堂可直接给学员的万能句</h3><div class="promptbox">请先不要写代码。
+
+请先理解我的摄影业务目标，给出：
+1. 你准备怎么做
+2. 会创建或修改哪些文件
+3. 每一步如何检查是否成功
+4. 哪些图片或客户资料不应该上传
+
+我确认后，再开始实现。</div></div>
+          <div class="card"><h3>为什么这样写？</h3><ul><li>防止 Codex 一上来乱改</li><li>让大任务变成可检查的小任务</li><li>保护客户隐私和图片版权</li><li>让新手先看懂计划，再看代码</li></ul></div>
+        </div>
+      </div>
+      <div class="footer"><span>重点：初学者要先学会控场。</span><span>06</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">CONCEPT 02</div><div class="page">07 / 20</div></div>
+        <div class="kicker">02 - Prompt 提示词</div>
+        <h2>Prompt：给 AI 的完整创作简报</h2>
+        <p class="sub">指令通常是“做什么”；Prompt 更像摄影项目 Brief：为什么做、给谁看、呈现什么风格、输出什么形式、不能碰什么边界。</p>
+        <div class="split">
+          <div class="card"><h3>指令更短</h3><div class="promptbox">把作品卡片改成 3 列布局，并让手机端变成 1 列。</div><p style="margin-top:4mm;">适合小改动、明确动作、上下文已经充分的场景。</p></div>
+          <div class="card"><h3>Prompt 更完整</h3><div class="promptbox compact">背景：我是婚礼摄影师，想做一个给新人看的作品集页面。
+目标：展示风格、建立信任、引导预约咨询。
+内容：精选客片、拍摄流程、套餐、档期咨询、常见问题。
+风格：电影感、温暖、简洁、高级。
+限制：只用 HTML/CSS/JS，不使用后端，不要真实客户隐私。
+验收：本地可打开，手机端无错位。</div></div>
+        </div>
+        <div class="note">一句话区分：指令是“这一刻怎么做”，Prompt 是“把摄影任务讲完整”。</div>
+      </div>
+      <div class="footer"><span>讲师提示：Prompt 不是玄学，它是摄影师的需求表达能力。</span><span>07</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">PROMPT FORMULA</div><div class="page">08 / 20</div></div>
+        <div class="kicker">新手最稳 Prompt 公式</div>
+        <h2>把摄影需求写成 6 个模块</h2>
+        <table class="table" style="margin-top:7mm;">
+          <tr><th>模块</th><th>你要写什么</th><th>摄影示例</th><th>作用</th></tr>
+          <tr><td>身份</td><td>你是哪类摄影师</td><td>我是成都人像写真摄影师</td><td>让 Codex 理解业务语境</td></tr>
+          <tr><td>目标</td><td>这个工具解决什么问题</td><td>让客户快速了解风格并预约</td><td>避免只做漂亮页面</td></tr>
+          <tr><td>素材</td><td>有哪些图片、分类、文案</td><td>婚礼、人像、商业产品 3 类作品</td><td>决定页面结构和信息层级</td></tr>
+          <tr><td>功能</td><td>必须能做什么</td><td>上传图片、选择比例、生成九宫格</td><td>减少漏项</td></tr>
+          <tr><td>风格</td><td>视觉氛围和品牌调性</td><td>高级黑、胶片感、留白、杂志排版</td><td>帮助页面更像摄影作品</td></tr>
+          <tr><td>验收</td><td>怎样算完成</td><td>图片不变形，手机端正常，可本地预览</td><td>方便检查结果</td></tr>
+        </table>
+        <div class="note">课堂练习：让每个学员用这 6 个模块写一个自己的摄影项目需求：作品集网页、拼图工具、客户选片工具、报价计算器任选一个。</div>
+      </div>
+      <div class="footer"><span>提示：公式比“万能提示词库”更重要。</span><span>08</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">CONCEPT 03</div><div class="page">09 / 20</div></div>
+        <div class="kicker">03 - Skill 技能</div>
+        <h2>Skill：把重复摄影工作打包成可复用流程</h2>
+        <p class="sub">Skill 可以理解成“给 AI 的专门操作手册”。当你有固定的品牌风格、交付规范、命名规则、检查清单，就可以把它沉淀为 Skill。</p>
+        <div class="split">
+          <div class="card"><h3>摄影师生活类比</h3><ul><li>Prompt：这一次拍摄项目怎么做</li><li>Skill：以后同类项目都按这份 SOP 做</li><li>模板：固定版式、报价结构、交付清单</li></ul><div class="quote" style="font-size:11.5pt;">如果你总在复制同一段 Prompt、反复纠正同一种排版或措辞，就适合做成 Skill。</div></div>
+          <div class="card"><h3>Skill 里通常有什么？</h3><div class="promptbox mono">photo-brand-skill/
+  SKILL.md        # 品牌风格和操作规则
+  scripts/        # 可选：压缩图片/生成缩略图
+  references/     # 可选：报价说明/交付规范
+  assets/         # 可选：Logo/水印/样式模板</div><p style="margin-top:4mm;">扫盲讲法：Skill = 可复用的摄影工作流，不是神秘外挂。</p></div>
+        </div>
+        <div class="grid3" style="margin-top:5mm;">
+          <div class="card"><h3>品牌网页 Skill</h3><p>固定高级黑、杂志感、作品大图、预约按钮。</p></div>
+          <div class="card"><h3>交片检查 Skill</h3><p>检查命名、尺寸、压缩、水印、客户说明。</p></div>
+          <div class="card"><h3>社媒发布 Skill</h3><p>生成小红书标题、封面文案、九宫格说明。</p></div>
+        </div>
+      </div>
+      <div class="footer"><span>术语降维：Skill = 可复用流程。</span><span>09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">SKILL USAGE</div><div class="page">10 / 20</div></div>
+        <div class="kicker">什么时候用 Prompt？什么时候用 Skill？</div>
+        <h2>摄影工作流里的三种用法</h2>
+        <div class="grid3">
+          <div class="card big"><span class="tag">一次性小改</span><h3>用指令</h3><p>例如：把首页主图比例改成 4:5；把预约按钮文案改成“查看档期”。</p></div>
+          <div class="card big"><span class="tag">完整生成</span><h3>用 Prompt</h3><p>例如：生成一个婚礼摄影作品集页，包含案例、流程、套餐、FAQ 和预约表单。</p></div>
+          <div class="card big"><span class="tag">重复流程</span><h3>用 Skill</h3><p>例如：每次做作品集都按同一品牌规范、图片比例、SEO 文案、交付检查清单执行。</p></div>
+        </div>
+        <div class="split">
+          <div class="card good"><h3>适合做成 Skill 的摄影场景</h3><ul class="two-col-list"><li>固定品牌风格网页</li><li>作品集生成流程</li><li>交片前检查清单</li><li>社媒发片文案流程</li><li>报价单生成规则</li><li>客户 FAQ 标准话术</li></ul></div>
+          <div class="card bad"><h3>暂时不必做成 Skill 的情况</h3><ul><li>只做一次的小项目</li><li>你还没跑通过完整流程</li><li>品牌风格还经常变</li><li>只是换一种说法的普通提示词</li></ul></div>
+        </div>
+      </div>
+      <div class="footer"><span>讲师提示：先让学员会 Prompt，再讲 Skill 的复用价值。</span><span>10</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">CONCEPT 04</div><div class="page">11 / 20</div></div>
+        <div class="kicker">04 - GitHub</div>
+        <h2>GitHub：摄影网页和小工具的云端仓库</h2>
+        <p class="sub">新手可以先把 GitHub 理解成：存放项目文件、记录每次修改、展示作品工具、方便老师点评和协作的地方。</p>
+        <div class="split">
+          <div class="card big"><h3>摄影师为什么要知道 GitHub？</h3><ul><li>作品集网页可以有仓库链接，方便复盘和修改</li><li>工具改坏了，可以回到之前的版本</li><li>老师点评时能看到文件结构和改动记录</li><li>以后可以把作品集部署成在线页面</li></ul></div>
+          <div class="card big"><h3>一句话类比</h3><table class="table"><tr><th>摄影世界</th><th>代码世界</th></tr><tr><td>拍摄项目文件夹</td><td>本地项目文件夹</td></tr><tr><td>修片版本备份</td><td>Git 版本记录</td></tr><tr><td>云盘交付链接</td><td>GitHub 仓库链接</td></tr><tr><td>客户审稿</td><td>PR 审查改动</td></tr></table></div>
+        </div>
+        <div class="note">重要边界：GitHub 适合存网页代码、说明文档和小工具，不适合直接存大量 RAW 原片、客户隐私照片或高清成片。</div>
+      </div>
+      <div class="footer"><span>零基础先讲“为什么需要”，不要先讲命令行。</span><span>11</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">GITHUB TERMS</div><div class="page">12 / 20</div></div>
+        <div class="kicker">GitHub 最小术语包</div>
+        <h2>摄影师先记 4 个词就够</h2>
+        <div class="grid4">
+          <div class="card big"><h3>Repo 仓库</h3><p>一个项目盒子。比如“婚礼作品集网站”这个文件夹，里面有网页、样式、脚本和说明。</p></div>
+          <div class="card big"><h3>Commit 提交</h3><p>一次保存版本。类似“修片到第 3 版，先存一下”，以后出错可以回看。</p></div>
+          <div class="card big"><h3>Branch 分支</h3><p>一条独立修改线。比如先做“暗调版”或“高级灰版”，不影响原页面。</p></div>
+          <div class="card big"><h3>PR 拉取请求</h3><p>把分支改动拿出来审查。类似交片前让客户或老师看一遍改动。</p></div>
+        </div>
+        <div class="note">给学员的最低要求：初期不必掌握全部 Git 命令。先做到会创建仓库、上传项目、保存版本、复制仓库链接，就够陪跑班交付使用。</div>
+      </div>
+      <div class="footer"><span>GitHub 是交付工具，不是学习障碍。</span><span>12</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">GENERATION LOOP</div><div class="page">13 / 20</div></div>
+        <div class="kicker">生成操作</div>
+        <h2>摄影师最稳的 6 步闭环</h2>
+        <p class="sub">不要把“生成”理解成一次性输出。Codex 最适合的是：先计划、再生成、再检查、再迭代。</p>
+        <div class="flow">
+          <div class="step"><strong>1</strong><b>选项目</b><span>作品集页 / 拼图 / 选片 / 报价</span></div>
+          <div class="step"><strong>2</strong><b>写 Prompt</b><span>身份、目标、素材、功能、风格</span></div>
+          <div class="step"><strong>3</strong><b>先计划</b><span>文件结构、步骤、检查方式</span></div>
+          <div class="step"><strong>4</strong><b>生成</b><span>创建或修改 HTML/CSS/JS</span></div>
+          <div class="step"><strong>5</strong><b>预览</b><span>看手机端、图片比例、按钮</span></div>
+          <div class="step"><strong>6</strong><b>迭代</b><span>反馈问题，要求最小修改</span></div>
+        </div>
+        <div class="split">
+          <div class="card bad"><h3>新手最容易漏掉</h3><ul><li>没有让它先计划</li><li>没有说明图片比例和风格</li><li>没有自己打开预览</li><li>没有保护客户隐私</li></ul></div>
+          <div class="card good"><h3>你要反复强调</h3><ul><li>先确认计划，再让它写</li><li>先预览检查，再继续加功能</li><li>先保存版本，再做大改</li><li>先用示例图片，不上真实客片</li></ul></div>
+        </div>
+      </div>
+      <div class="footer"><span>这张是整节课最重要的操作地图。</span><span>13</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">DEMO A</div><div class="page">14 / 20</div></div>
+        <div class="kicker">实操 A</div>
+        <h2>用 Codex 生成一个摄影师作品集网页</h2>
+        <div class="split37">
+          <div class="card big"><h3>操作步骤</h3><ul><li>新建一个空文件夹</li><li>告诉 Codex 摄影类型和目标客户</li><li>要求先给文件结构</li><li>确认后生成 HTML/CSS/JS</li><li>浏览器预览首页</li><li>继续要求美化、作品分类和移动端适配</li></ul></div>
+          <div class="card"><h3>Prompt Example</h3><div class="promptbox compact">请帮我创建一个中文摄影师作品集网站。
+
+身份：我是人像写真摄影师，主打情绪感、自然光、胶片色调。
+目标用户：想拍个人写真、情侣写真和生日纪念照的客户。
+页面模块：顶部导航、首页大图、摄影风格介绍、精选作品网格、拍摄套餐、预约流程、客户评价、联系按钮。
+技术限制：只用 HTML/CSS/JavaScript，不用复杂框架，不需要后端。
+设计风格：高级黑、杂志感、图片突出、留白多、手机端友好。
+交付要求：先给文件结构和实现计划，等我确认后再写代码。</div></div>
+        </div>
+        <div class="note">演示重点：摄影作品页面的核心不是功能多，而是图片比例、视觉层级、作品分类和预约路径清楚。</div>
+      </div>
+      <div class="footer"><span>第一天直播最适合做这个，反馈快，成就感强。</span><span>14</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">DEMO B</div><div class="page">15 / 20</div></div>
+        <div class="kicker">实操 B</div>
+        <h2>生成一个“摄影作品集卡片生成器”</h2>
+        <p class="sub">这里的“小程序”先按网页小工具来做，不做微信小程序审核和复杂接口，方便直播当天直接完成。</p>
+        <div class="split37">
+          <div class="card big"><h3>这个工具做什么？</h3><ul><li>输入作品标题、拍摄类型、地点、风格关键词</li><li>输入一段项目说明或客户评价</li><li>自动生成作品卡片</li><li>可选择人像 / 婚礼 / 商业 / 旅拍分类</li><li>可一键复制社媒发布文案</li><li>数据保存在浏览器本地</li></ul></div>
+          <div class="card"><h3>Prompt Example</h3><div class="promptbox compact">请开发一个“摄影作品集卡片生成器”网页小工具。
+
+功能：
+1. 可以新增作品，字段包括：作品标题、拍摄类型、拍摄地点、风格关键词、作品说明、客户评价。
+2. 可以按拍摄类型筛选作品。
+3. 可以搜索标题和关键词。
+4. 每个作品以卡片形式展示，适合放进摄影师作品集。
+5. 可以一键复制一段小红书/朋友圈发布文案。
+6. 数据保存在浏览器 localStorage，刷新后不丢失。
+
+技术：HTML/CSS/JavaScript，不使用后端。
+体验：中文界面、手机端适配、视觉风格高级、图片区域可用占位图。
+请先给实现计划和文件结构，确认后分步骤实现。</div></div>
+        </div>
+      </div>
+      <div class="footer"><span>作业价值：每个摄影师都能把自己的作品变成结构化展示内容。</span><span>15</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">DEMO C</div><div class="page">16 / 20</div></div>
+        <div class="kicker">实操 C</div>
+        <h2>生成一个“摄影拼图小工具”</h2>
+        <div class="split37">
+          <div class="card big"><h3>建议功能</h3><ul><li>选择 2 到 9 张本地图片</li><li>选择拼图比例：1:1、4:5、3:4、16:9</li><li>选择布局：九宫格、横向三连、竖向三连、杂志拼贴</li><li>调整间距、圆角、背景色</li><li>添加摄影师水印文字</li><li>导出为 PNG 图片</li></ul><div class="note mini">隐私提示：初版尽量让图片只在浏览器本地处理，不上传服务器。</div></div>
+          <div class="card"><h3>Prompt Example</h3><div class="promptbox compact">请开发一个“摄影拼图小工具”。
+
+目标：帮助摄影师把多张作品快速拼成适合小红书、朋友圈和客户预览的图片。
+功能要求：
+1. 支持选择多张本地图片并预览。
+2. 支持 1:1、4:5、3:4、16:9 四种画布比例。
+3. 支持九宫格、三连图、杂志拼贴三种布局。
+4. 可以调整图片间距、圆角、背景色。
+5. 可以添加摄影师水印文字。
+6. 可以导出 PNG。
+
+限制：只使用 HTML/CSS/JavaScript；图片只在本地浏览器处理；不要上传服务器。
+请先给实现计划和文件结构，再分步骤实现。</div></div>
+        </div>
+      </div>
+      <div class="footer"><span>这个项目最适合摄影师，因为结果可视化强，学员马上知道好不好用。</span><span>16</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">PHOTO TOOLS</div><div class="page">17 / 20</div></div>
+        <div class="kicker">Codex 还能生成哪些摄影工具？</div>
+        <h2>给学员的作业选题库</h2>
+        <div class="grid3">
+          <div class="card big"><h3>客户选片工具</h3><p>上传样片缩略图、打星、收藏、备注、导出选片清单。</p></div>
+          <div class="card big"><h3>拍摄报价计算器</h3><p>选择拍摄类型、小时数、精修张数、外景费，自动计算套餐价。</p></div>
+          <div class="card big"><h3>拍摄清单生成器</h3><p>根据婚礼、人像、商业产品生成器材清单和拍摄流程。</p></div>
+          <div class="card big"><h3>修图进度看板</h3><p>记录待修、初修、精修、待交付、已交付，适合工作室管理。</p></div>
+          <div class="card big"><h3>社媒发片助手</h3><p>生成标题、封面文案、作品说明、标签和发布清单。</p></div>
+          <div class="card big"><h3>客户交付说明页</h3><p>说明下载方式、选片规则、修图周期、版权使用和售后问题。</p></div>
+        </div>
+        <div class="note">作业原则：所有项目都要围绕真实摄影业务，不做和摄影无关的待办清单、计时器、普通提示词收藏夹。</div>
+      </div>
+      <div class="footer"><span>建议让学员从 6 个里任选 1 个做最终作品。</span><span>17</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">REVIEW & DEBUG</div><div class="page">18 / 20</div></div>
+        <div class="kicker">生成后怎么检查？</div>
+        <h2>摄影师专用检查与修复指令</h2>
+        <div class="split">
+          <div class="card"><h3>检查与修复 Prompt</h3><div class="promptbox compact">请从客户浏览角度测试这个摄影作品集页面，列出可能影响预约转化的问题。
+
+请检查作品网格里的图片是否会被拉伸变形，尤其是 4:5 竖图和 3:2 横图。
+
+这个“生成拼图”按钮点击后没有反应，请检查原因。不要重写整个项目，只做最小修改。
+
+请检查手机端布局是否有问题，特别是作品卡片、预约按钮和价格表。
+
+请列出你刚才修改了哪些文件，每个文件改了什么。</div></div>
+          <div class="card"><h3>新手调试四件套</h3><ul><li><b>截图：</b>让 Codex 看到页面或拼图问题</li><li><b>报错：</b>复制浏览器控制台文字</li><li><b>复现：</b>告诉它“我上传了几张图，点了哪里”</li><li><b>限制：</b>要求最小修改，不要推翻重做</li></ul><div class="quote" style="font-size:11pt;">不要说“它坏了”。要说：“我上传 6 张竖图后，九宫格第 3 张被横向拉伸，控制台报错是……请定位并最小修复。”</div></div>
+        </div>
+      </div>
+      <div class="footer"><span>调试能力是陪跑课的核心价值。</span><span>18</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">HOMEWORK</div><div class="page">19 / 20</div></div>
+        <div class="kicker">摄影师作业设计</div>
+        <h2>7 天陪跑作业，全都围绕摄影交付</h2>
+        <table class="table" style="margin-top:7mm; font-size:8.4pt;">
+          <tr><th>天数</th><th>作业主题</th><th>提交物</th><th>核心能力</th></tr>
+          <tr><td>Day 1</td><td>摄影师个人作品集首页</td><td>首页截图 + Prompt</td><td>说清摄影定位和页面模块</td></tr>
+          <tr><td>Day 2</td><td>作品案例详情页</td><td>1 个完整案例页</td><td>讲清拍摄故事、风格和客户价值</td></tr>
+          <tr><td>Day 3</td><td>摄影作品集卡片生成器</td><td>可新增、筛选、复制文案的小工具</td><td>表单、列表、本地保存</td></tr>
+          <tr><td>Day 4</td><td>九宫格 / 杂志拼图工具</td><td>至少 2 种布局 + 导出截图</td><td>图片预览、比例、画布</td></tr>
+          <tr><td>Day 5</td><td>客户选片或报价计算器</td><td>可打星选片或自动报价</td><td>真实业务流程工具化</td></tr>
+          <tr><td>Day 6</td><td>交付说明页和 README</td><td>客户说明 + 项目使用说明</td><td>把工具交给别人也能用</td></tr>
+          <tr><td>Day 7</td><td>最终作品展示</td><td>链接 / PDF / 截图 / 复盘</td><td>展示、复盘、继续迭代</td></tr>
+        </table>
+        <div class="note">最终提交标准：项目名称、截图、功能清单、使用过的 3 条 Codex 指令、遇到的 1 个问题和修复过程。</div>
+      </div>
+      <div class="footer"><span>这页可以直接放到直播结尾布置作业。</span><span>19</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      <div class="content">
+        <div class="topline"><div class="brand">CHEAT SHEET & SOURCES</div><div class="page">20 / 20</div></div>
+        <div class="kicker">一页带走</div>
+        <h2>Codex 摄影师新手口诀</h2>
+        <div class="split">
+          <div class="card big"><h3>操作口诀</h3><ul><li>先说摄影场景，再给工具目标。</li><li>先讲风格比例，再讲功能按钮。</li><li>先要计划，再让它写。</li><li>先预览图片，再提修改。</li><li>先保存版本，再做大改。</li><li>先做小工具，再谈复杂系统。</li></ul></div>
+          <div class="card big"><h3>概念速记</h3><ul><li>指令：现在让 Codex 做什么摄影动作</li><li>Prompt：一份完整摄影项目 Brief</li><li>Skill：可复用的摄影工作流 SOP</li><li>GitHub：网页和工具的云端项目仓库</li><li>生成：不是一次完成，而是持续预览、修改、交付</li></ul></div>
+        </div>
+        <div class="card source" style="margin-top:5mm;">
+          <h3>资料来源与延伸阅读</h3>
+          <p>OpenAI Developers - Codex Web：Codex 是可读、改、运行代码的 AI coding agent；Codex Web 可连接 GitHub 仓库并创建 PR。</p>
+          <p>OpenAI Developers - Agent Skills：Skill 会打包 instructions、resources 和 optional scripts，并通过 SKILL.md 组织。</p>
+          <p>OpenAI Developers - Best Practices：重复工作流适合沉淀为 Skill。</p>
+          <p>GitHub Docs - About GitHub and Git：GitHub 是存储、共享与协作写代码的云端平台；Git 用于跟踪文件变化。</p>
+        </div>
+      </div>
+      <div class="footer"><span>Codex 摄影师基础操作扫盲课件 - 摄影工作流版</span><span>20</span></div>
+    </section>
+
+  </div>
+</body>
+</html>

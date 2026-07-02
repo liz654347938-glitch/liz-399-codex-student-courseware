@@ -1,0 +1,1785 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>婚礼小组件从想法到产品：小白实操课</title>
+  <style>
+    :root {
+      --bg: #f7f2ea;
+      --bg-soft: #fbf8f3;
+      --card: #fffdf8;
+      --ink: #3d342d;
+      --muted: #7b7068;
+      --brand: #82a9b7;
+      --brand-deep: #507c8d;
+      --brand-light: #e4eff2;
+      --accent: #e89b89;
+      --accent-light: #fff0eb;
+      --mint: #dceadc;
+      --warning: #c67f57;
+      --line: rgba(61, 52, 45, 0.12);
+      --shadow: 0 18px 48px rgba(87, 72, 55, 0.12);
+      --shadow-soft: 0 10px 26px rgba(87, 72, 55, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(130, 169, 183, 0.22), transparent 32%),
+        radial-gradient(circle at 90% 10%, rgba(232, 155, 137, 0.16), transparent 30%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 52%, #f5efe6 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.75;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    p { margin: 0 0 14px; }
+
+    .progress {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 5px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .progress__bar {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand), var(--accent));
+      box-shadow: 0 0 12px rgba(130, 169, 183, 0.4);
+    }
+
+    .page {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 28px;
+      padding: 28px 0 72px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 22px;
+      align-self: start;
+      max-height: calc(100vh - 44px);
+      overflow: auto;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 253, 248, 0.78);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(14px);
+    }
+
+    .sidebar__title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brand-deep);
+    }
+
+    .sidebar__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 7px rgba(232, 155, 137, 0.16);
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav-link {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px solid transparent;
+      transition: 0.18s ease;
+    }
+
+    .nav-link span:first-child {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 11px;
+      background: var(--brand-light);
+      color: var(--brand-deep);
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: rgba(130, 169, 183, 0.25);
+      box-shadow: 0 8px 18px rgba(80, 124, 141, 0.08);
+    }
+
+    .side-actions {
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 56px;
+      border-radius: 36px;
+      background:
+        linear-gradient(135deg, rgba(255, 253, 248, 0.92), rgba(248, 241, 229, 0.92)),
+        radial-gradient(circle at 76% 18%, rgba(130, 169, 183, 0.28), transparent 34%);
+      border: 1px solid rgba(130, 169, 183, 0.22);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -110px;
+      width: 310px;
+      height: 310px;
+      border-radius: 999px;
+      background: rgba(232, 155, 137, 0.17);
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      background: var(--brand-light);
+      color: var(--brand-deep);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
+
+    h1 {
+      max-width: 820px;
+      font-size: clamp(34px, 5vw, 62px);
+      letter-spacing: -0.055em;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .metric {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid var(--line);
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--brand-deep);
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section,
+    .lesson {
+      margin-top: 28px;
+      scroll-margin-top: 26px;
+    }
+
+    .section-card,
+    .lesson-card {
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: rgba(255, 253, 248, 0.92);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: var(--brand-deep);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    h2 {
+      font-size: clamp(25px, 3vw, 38px);
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 780px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .mini-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+    }
+
+    .mini-card h3,
+    .mini-card h4 {
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .mini-card p,
+    .mini-card li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .route {
+      counter-reset: route;
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .route-item {
+      counter-increment: route;
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 16px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .route-item::before {
+      content: counter(route, decimal-leading-zero);
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: var(--brand-light);
+      color: var(--brand-deep);
+      font-weight: 900;
+    }
+
+    .route-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .route-item span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .lesson-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lesson-card::before {
+      content: attr(data-lesson);
+      position: absolute;
+      right: 24px;
+      top: 16px;
+      color: rgba(80, 124, 141, 0.09);
+      font-size: 86px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+    }
+
+    .lesson-head {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    .lesson-no {
+      display: inline-grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--brand), #bdd2da);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: 0 12px 30px rgba(80, 124, 141, 0.22);
+    }
+
+    .lesson h2 { margin-bottom: 10px; }
+
+    .teaching-node {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .node-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .node-title h3 {
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .tag {
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: #9c5c4c;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .breakdown {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .talk,
+    .need,
+    .why,
+    .template,
+    .pitfall,
+    .practice,
+    .highlight {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .talk {
+      background: linear-gradient(180deg, #ffffff 0%, #fbf6ef 100%);
+      border-color: rgba(232, 155, 137, 0.28);
+    }
+
+    .talk blockquote {
+      margin: 0;
+      padding-left: 14px;
+      border-left: 4px solid var(--accent);
+      color: #4c4038;
+      font-weight: 700;
+      white-space: pre-line;
+    }
+
+    .need { background: #f9fcfd; border-color: rgba(130, 169, 183, 0.24); }
+    .why { background: #fffefa; }
+    .template { background: linear-gradient(180deg, #f8fbfc, #ffffff); border-color: rgba(80, 124, 141, 0.22); }
+    .pitfall { background: #fff6ef; border-color: rgba(198, 127, 87, 0.26); }
+    .practice { background: #fbfff8; border-color: rgba(111, 148, 99, 0.24); }
+    .highlight { background: var(--brand-light); border-color: rgba(80, 124, 141, 0.18); }
+
+    .card-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: var(--brand-deep);
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .talk .card-label { color: #a05d4e; }
+    .pitfall .card-label { color: var(--warning); }
+    .practice .card-label { color: #657f59; }
+
+    .body-text {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .body-text strong { color: var(--ink); }
+
+    ul.clean,
+    ol.clean {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .copy-card {
+      position: relative;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px;
+      overflow: auto;
+      border-radius: 15px;
+      background: #f3f6f6;
+      color: #3b464a;
+      border: 1px solid rgba(80, 124, 141, 0.14);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .copy-btn,
+    .plain-btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: var(--brand-deep);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .copy-btn:hover,
+    .plain-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(80, 124, 141, 0.18);
+    }
+
+    .copy-btn {
+      margin-top: 10px;
+      background: var(--ink);
+    }
+
+    .plain-btn.secondary {
+      background: #fff;
+      color: var(--brand-deep);
+      border: 1px solid rgba(80, 124, 141, 0.22);
+    }
+
+    .inline-highlight {
+      display: inline;
+      padding: 0.12em 0.34em;
+      border-radius: 0.5em;
+      background: rgba(232, 155, 137, 0.18);
+      color: #60453e;
+      font-weight: 800;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .compare-card {
+      padding: 16px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .compare-card.bad { border-color: rgba(198, 127, 87, 0.28); background: #fff8f3; }
+    .compare-card.good { border-color: rgba(80, 124, 141, 0.25); background: #f8fbfc; }
+
+    .compare-card h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    th {
+      background: #f7fbfc;
+      color: var(--brand-deep);
+      font-weight: 900;
+    }
+
+    td { color: var(--muted); }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .template-library {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .template-row {
+      padding: 18px;
+      border-radius: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .template-row h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 1001;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: var(--shadow-soft);
+      transition: 0.2s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .top-mobile-nav {
+      display: none;
+      position: sticky;
+      top: 5px;
+      z-index: 50;
+      padding: 10px 0;
+      background: rgba(247, 242, 234, 0.88);
+      backdrop-filter: blur(12px);
+      overflow: auto;
+      border-bottom: 1px solid rgba(61, 52, 45, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .top-mobile-nav .nav-list {
+      display: flex;
+      gap: 8px;
+      width: max-content;
+      padding: 0 18px;
+    }
+
+    .top-mobile-nav .nav-link {
+      grid-template-columns: auto 1fr;
+      white-space: nowrap;
+      background: rgba(255,255,255,0.72);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--line);
+      margin: 22px 0;
+    }
+
+    .final-note {
+      padding: 26px;
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(80, 124, 141, 0.95), rgba(130, 169, 183, 0.88));
+      color: #fff;
+      box-shadow: 0 18px 46px rgba(80, 124, 141, 0.22);
+    }
+
+    .final-note p { color: rgba(255,255,255,0.88); }
+    .final-note .inline-highlight { background: rgba(255,255,255,0.18); color: #fff; }
+
+    @media (max-width: 980px) {
+      .page {
+        display: block;
+        width: 100%;
+        padding: 0 0 56px;
+      }
+      .sidebar { display: none; }
+      .top-mobile-nav { display: block; }
+      .main { width: min(100% - 28px, 760px); margin: 0 auto; }
+      .hero { padding: 34px 24px; border-radius: 28px; }
+      .hero-grid, .grid-3, .grid-2, .breakdown, .compare { grid-template-columns: 1fr; }
+      .lesson-head { grid-template-columns: 1fr; }
+      .lesson-card::before { font-size: 58px; }
+    }
+
+    @media (max-width: 560px) {
+      .main { width: calc(100% - 20px); }
+      .hero, .section-card, .lesson-card { padding: 22px; }
+      h1 { font-size: 34px; }
+      .subtitle { font-size: 16px; }
+      .lesson-no { width: 58px; height: 58px; border-radius: 18px; }
+      .node-title { display: block; }
+      .tag { display: inline-flex; margin-top: 8px; }
+      pre { font-size: 12px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .progress, .sidebar, .top-mobile-nav, .copy-btn, .plain-btn, .toast { display: none !important; }
+      .page { display: block; width: 100%; padding: 0; }
+      .main { width: 100%; }
+      .hero, .section-card, .lesson-card, .mini-card, .talk, .need, .why, .template, .pitfall, .practice, .highlight, .template-row {
+        box-shadow: none !important;
+        background: #fff !important;
+        border-color: #ddd !important;
+      }
+      .lesson, .section { break-inside: avoid; page-break-inside: avoid; }
+      a[href]::after { content: ""; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+
+  <nav class="top-mobile-nav" aria-label="移动端章节导航">
+    <div class="nav-list">
+      <a class="nav-link" href="#cover"><span>封</span><span>课程封面</span></a>
+      <a class="nav-link" href="#goals"><span>目</span><span>学习目标</span></a>
+      <a class="nav-link" href="#part1"><span>01</span><span>项目是什么</span></a>
+      <a class="nav-link" href="#part2"><span>02</span><span>想法来源</span></a>
+      <a class="nav-link" href="#part3"><span>03</span><span>模糊需求</span></a>
+      <a class="nav-link" href="#part4"><span>04</span><span>第一版问题</span></a>
+      <a class="nav-link" href="#part5"><span>05</span><span>反馈变好</span></a>
+      <a class="nav-link" href="#part6"><span>06</span><span>踩坑</span></a>
+      <a class="nav-link" href="#part7"><span>07</span><span>有效指令</span></a>
+      <a class="nav-link" href="#part8"><span>08</span><span>低效指令</span></a>
+      <a class="nav-link" href="#part9"><span>09</span><span>完整流程</span></a>
+      <a class="nav-link" href="#part10"><span>10</span><span>模板库</span></a>
+      <a class="nav-link" href="#part11"><span>11</span><span>课程产品化</span></a>
+    </div>
+  </nav>
+
+  <div class="page">
+    <aside class="sidebar" aria-label="章节目录">
+      <div class="sidebar__title"><span class="sidebar__dot"></span>课程目录</div>
+      <div class="nav-list">
+        <a class="nav-link" href="#cover"><span>封</span><span>课程封面</span></a>
+        <a class="nav-link" href="#goals"><span>目</span><span>学习目标</span></a>
+        <a class="nav-link" href="#part1"><span>01</span><span>这个项目到底是什么</span></a>
+        <a class="nav-link" href="#part2"><span>02</span><span>最开始的想法从哪里来</span></a>
+        <a class="nav-link" href="#part3"><span>03</span><span>怎么把模糊需求说给 AI</span></a>
+        <a class="nav-link" href="#part4"><span>04</span><span>第一版做出来后哪里不对</span></a>
+        <a class="nav-link" href="#part5"><span>05</span><span>吐槽、截图、参考图怎么用</span></a>
+        <a class="nav-link" href="#part6"><span>06</span><span>中间踩过哪些坑</span></a>
+        <a class="nav-link" href="#part7"><span>07</span><span>哪些指令特别有用</span></a>
+        <a class="nav-link" href="#part8"><span>08</span><span>哪些指令没那么有用</span></a>
+        <a class="nav-link" href="#part9"><span>09</span><span>小白可复制完整流程</span></a>
+        <a class="nav-link" href="#part10"><span>10</span><span>Prompt 模板库</span></a>
+        <a class="nav-link" href="#part11"><span>11</span><span>变成课程 / 产品 / 案例</span></a>
+      </div>
+      <div class="side-actions">
+        <button class="plain-btn secondary" type="button" onclick="window.print()">打印 / 导出 PDF</button>
+        <a class="plain-btn" href="#part10">直接看模板</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="hero" id="cover">
+        <div class="hero__content">
+          <div class="eyebrow">AI 产品实操课 · 真实聊天复盘</div>
+          <h1>婚礼小组件从一个模糊想法，到可分发 Mac 小程序</h1>
+          <p class="subtitle">这不是一篇普通项目说明书，而是一份给小白看的复盘课件：你会看到一个普通人如何把真实痛点、真实聊天、真实吐槽、真实踩坑，一步步变成一个可以使用、可以安装、也可以拿去讲课的产品案例。</p>
+          <div class="hero-grid">
+            <div class="metric"><strong>11</strong><span>个课程模块</span></div>
+            <div class="metric"><strong>20+</strong><span>条真实指令拆解</span></div>
+            <div class="metric"><strong>0 外部依赖</strong><span>单文件 HTML，可直接部署</span></div>
+          </div>
+          <div class="pill-row">
+            <span class="pill">适合婚礼摄影师</span>
+            <span class="pill">适合修图工作室</span>
+            <span class="pill">适合不会写代码的小白</span>
+            <span class="pill">适合做 AI 工具课程案例</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="section" id="goals">
+        <div class="section-card">
+          <div class="section-title">
+            <div>
+              <div class="kicker">Start Here</div>
+              <h2>学习目标：学会把“我想要一个东西”变成“AI 能执行的步骤”</h2>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="mini-card">
+              <h3>你会看懂想法怎么变清楚</h3>
+              <p>从“项目太多容易忘”这种生活化表达，拆成身份、场景、状态、提醒、交付这些产品语言。</p>
+            </div>
+            <div class="mini-card">
+              <h3>你会看懂 AI 为什么一开始做偏</h3>
+              <p>AI 不是读心术。你说“好看一点”，它只能猜；你说“奶白底、雾蓝、圆角、不要硬方块”，它才有方向。</p>
+            </div>
+            <div class="mini-card">
+              <h3>你会拿到可复制流程</h3>
+              <p>最后会整理成 Prompt 模板库：做原型、改 UI、修 bug、保护数据、打包分发，都能直接复制。</p>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="grid-2">
+            <div class="highlight">
+              <div class="card-label">适合谁学习</div>
+              <ul class="clean">
+                <li>想用 AI 做自己工作流工具，但不懂技术的人</li>
+                <li>有真实工作痛点，却不知道怎么跟 AI 说的人</li>
+                <li>想把个人经验做成课程、案例、产品的人</li>
+                <li>婚礼摄影师、修图工作室、自由职业者、小团队主理人</li>
+              </ul>
+            </div>
+            <div class="practice">
+              <div class="card-label">上课前先记住一句话</div>
+              <p class="body-text"><strong>做 AI 产品，不是靠一次性写出神级 Prompt。</strong>更真实的路径是：先把问题说出来，做一个粗糙版本，用起来，不满意，再把不满意说清楚。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="roadmap">
+        <div class="section-card">
+          <div class="kicker">Roadmap</div>
+          <h2>课程路线图：从痛点到安装包</h2>
+          <p class="lead">整个过程可以看成 7 个阶段。学员不要急着跳到“打包成产品”，先把前面的痛点、原型、反馈走扎实。</p>
+          <div class="route">
+            <div class="route-item"><div><strong>明确痛点</strong><span>婚礼项目太多，靠脑子、微信、备忘录记都会漏。</span></div></div>
+            <div class="route-item"><div><strong>做最小原型</strong><span>先做一个能打开、能添加项目、能保存状态的 HTML 小标签。</span></div></div>
+            <div class="route-item"><div><strong>桌面化</strong><span>从网页变成可以置顶的小窗口，像桌面便签一样一直提醒。</span></div></div>
+            <div class="route-item"><div><strong>迭代 UI</strong><span>从难看的工具，变成小清新、圆润、有设计感的界面。</span></div></div>
+            <div class="route-item"><div><strong>补齐业务逻辑</strong><span>底片、胶片、精修、交片日期、紧急置顶，逐步贴近真实工作流。</span></div></div>
+            <div class="route-item"><div><strong>修可用性问题</strong><span>滚动条、排序、日期编辑、旧数据兼容，都来自真实使用反馈。</span></div></div>
+            <div class="route-item"><div><strong>产品化分发</strong><span>功能稳定后再打包成 Mac DMG，让别人也能安装使用。</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="part1">
+        <div class="lesson-card" data-lesson="01">
+          <div class="lesson-head">
+            <div class="lesson-no">01</div>
+            <div>
+              <div class="kicker">What</div>
+              <h2>这个项目到底是什么</h2>
+              <p class="lead">它不是一开始就被定义成“大软件”。它最初只是一个桌面提醒小标签，用来帮婚礼摄影师记住哪些项目没处理完。</p>
+            </div>
+          </div>
+
+          <div class="teaching-node">
+            <div class="node-title"><h3>关键节点：从“工作烦恼”开始，而不是从“我要开发软件”开始</h3><span class="tag">痛点定位</span></div>
+            <div class="breakdown">
+              <div class="talk">
+                <div class="card-label">【我当时怎么说】</div>
+                <blockquote>我想在桌面上放一个小标签，随时提醒我哪些婚礼项目还没完成。</blockquote>
+              </div>
+              <div class="need">
+                <div class="card-label">【这句话真正表达了什么需求】</div>
+                <p class="body-text">你真正要的不是“软件”，而是一个<span class="inline-highlight">低打扰、一直可见、能减少忘事</span>的工作提醒器。它要像便签一样轻，但又比普通便签更懂婚礼摄影流程。</p>
+              </div>
+              <div class="why">
+                <div class="card-label">【它为什么有用 / 为什么不够好】</div>
+                <p class="body-text">有用的地方是：场景非常清楚，AI 知道它要出现在桌面上。不够好的地方是：还没说清楚“没完成”具体包含哪些状态，所以 AI 可能只做成普通待办清单。</p>
+              </div>
+              <div class="template copy-card">
+                <div class="card-label">【如果给学员，应该怎么写得更好】</div>
+                <pre class="prompt-template">我是一个【你的身份】，我每天最烦的是【具体工作痛点】。
+我希望做一个【工具形态】，放在【使用位置 / 场景】，随时提醒我【要管理的对象】。
+先不要做复杂系统，先帮我做一个最小可用版本。</pre>
+                <button class="copy-btn" type="button">复制模板</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice" style="margin-top:16px;">
+            <div class="card-label">小白练习任务</div>
+            <p class="body-text">把你自己的工作痛点写成一句话：<strong>“我不是想做一个软件，我是想解决____这个每天都会烦我的问题。”</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="part2">
+        <div class="lesson-card" data-lesson="02">
+          <div class="lesson-head">
+            <div class="lesson-no">02</div>
+            <div>
+              <div class="kicker">Origin</div>
+              <h2>最开始的想法从哪里来</h2>
+              <p class="lead">这个想法来自真实工作混乱：婚礼项目太多，底片、胶片、精修、交片时间都要记，靠脑子很容易漏。</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="highlight">
+              <div class="card-label">真实工作里的混乱</div>
+              <ul class="clean">
+                <li>哪些项目还没有删底片？</li>
+                <li>哪些已经删过底片？</li>
+                <li>哪些有胶片，胶片有没有修完？</li>
+                <li>精修有没有完成？</li>
+                <li>哪些快到交片时间，哪些比较紧急？</li>
+              </ul>
+            </div>
+            <div class="pitfall">
+              <div class="card-label">课堂提醒</div>
+              <p class="body-text">很多人一上来会说“帮我做一个项目管理系统”。这会让 AI 走向复杂、泛化、难落地。更好的起点是：<strong>先说一个高频、具体、让你烦的小问题。</strong></p>
+            </div>
+          </div>
+
+          <div class="teaching-node">
+            <div class="node-title"><h3>关键节点：把“项目混乱”翻译成“可记录状态”</h3><span class="tag">需求拆分</span></div>
+            <div class="breakdown">
+              <div class="talk">
+                <div class="card-label">【我当时怎么说】</div>
+                <blockquote>作为婚礼摄影师，我需要同时记住很多项目的进度：哪些还没有删底片、哪些已经删过底片、哪些有胶片、胶片有没有修完、精修有没有完成、哪些快到交片时间。</blockquote>
+              </div>
+              <div class="need">
+                <div class="card-label">【这句话真正表达了什么需求】</div>
+                <p class="body-text">这句话是在告诉 AI：项目不是只有“完成 / 没完成”，而是有多个中间状态。每个状态都可能影响今天要先做什么。</p>
+              </div>
+              <div class="why">
+                <div class="card-label">【它为什么有用 / 为什么不够好】</div>
+                <p class="body-text">它很有用，因为列出了真实工作环节。不足是还没有告诉 AI 哪些状态要用勾选、哪些要筛选、哪些要提醒，所以后面还需要迭代。</p>
+              </div>
+              <div class="template copy-card">
+                <div class="card-label">【如果给学员，应该怎么写得更好】</div>
+                <pre class="prompt-template">我的工作流程里，一个项目会经过这些状态：
+1. 【状态 A】
+2. 【状态 B】
+3. 【状态 C】
+4. 【重要日期 / 截止日期】
+请先帮我把这些状态整理成一个小工具的数据结构，并说明哪些适合做成勾选，哪些适合做成筛选，哪些适合做提醒。</pre>
+                <button class="copy-btn" type="button">复制模板</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="part3">
+        <div class="lesson-card" data-lesson="03">
+          <div class="lesson-head">
+            <div class="lesson-no">03</div>
+            <div>
+              <div class="kicker">Prompt</div>
+              <h2>我是怎么把模糊需求说给 AI 的</h2>
+              <p class="lead">最开始的指令并不完美，但方向是对的：先交代身份、场景和最小功能，不要一开始就做复杂系统。</p>
+            </div>
+          </div>
+
+          <div class="teaching-node">
+            <div class="node-title"><h3>关键节点：第一条核心指令</h3><span class="tag">最小原型</span></div>
+            <div class="breakdown">
+              <div class="talk">
+                <div class="card-label">【我当时怎么说】</div>
+                <blockquote>我是一个婚礼摄影师，我需要你帮我提升一下工作流。
+
+我想让你帮我做一个桌面的小标签，放在桌面上时刻提醒我，帮我整理出哪些婚礼项目还没有完成。
+具体包括：
+1. 哪些还没有筛选底片
+2. 哪些已经筛选了底片
+3. 哪些是有胶片的</blockquote>
+              </div>
+              <div class="need">
+                <div class="card-label">【这句话真正表达了什么需求】</div>
+                <p class="body-text">它表达了三件事：<strong>我是谁</strong>、<strong>在哪里使用</strong>、<strong>最少要记录什么</strong>。这已经足够让 AI 做出一个第一版原型。</p>
+              </div>
+              <div class="why">
+                <div class="card-label">【它为什么有用 / 为什么不够好】</div>
+                <p class="body-text">有用：没有空喊“做个系统”，而是落到具体状态。不够好：还没定义添加、编辑、保存、排序、交片提醒，所以第一版很可能只是一个能打开的小页面。</p>
+              </div>
+              <div class="template copy-card">
+                <div class="card-label">【如果给学员，应该怎么写得更好】</div>
+                <pre class="prompt-template">我是一个【行业 / 职业】，我需要你帮我提升【具体工作流】。
+我想做一个【桌面小标签 / 网页工具 / 表格工具】，用来提醒我【管理对象】。
+
+第一版只需要做到：
+1. 可以添加【项目 / 客户 / 任务】
+2. 可以记录【状态 1】
+3. 可以记录【状态 2】
+4. 可以自动保存，不要刷新后丢失
+
+先做最小可用版本，不要先做复杂功能。</pre>
+                <button class="copy-btn" type="button">复制模板</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare">
+            <div class="compare-card bad">
+              <h4>不推荐这样说</h4>
+              <p class="body-text">帮我开发一个项目管理 SaaS。要高级、好看、功能多一点。</p>
+            </div>
+            <div class="compare-card good">
+              <h4>推荐这样说</h4>
+              <p class="body-text">我每天最烦的是忘记哪些婚礼项目还没删底片。先帮我做一个桌面小工具，能添加项目、勾选底片状态、自动保存。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="part4">
+        <div class="lesson-card" data-lesson="04">
+          <div class="lesson-head">
+            <div class="lesson-no">04</div>
+            <div>
+              <div class="kicker">First Version</div>
+              <h2>第一版做出来后哪里不对</h2>
+              <p class="lead">第一版的价值不是完美，而是让你马上知道方向对不对。真正的迭代，从“不满意”开始。</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="mini-card">
+              <h3>第一版能做什么</h3>
+              <ul class="clean">
+                <li>添加婚礼项目</li>
+                <li>标记是否已筛选底片</li>
+                <li>标记是否有胶片</li>
+                <li>生成文字清单</li>
+                <li>自动保存到浏览器</li>
+              </ul>
+            </div>
+            <div class="pitfall">
+              <div class="card-label">不要在第一版追求完美</div>
+              <p class="body-text">第一版只用来验证：<strong>这个东西对我有没有用。</strong>如果方向对，再继续改 UI、改交互、改逻辑。</p>
+            </div>
+          </div>
+
+          <div class="teaching-node">
+            <div class="node-title"><h3>关键节点：从网页变成桌面小程序</h3><span class="tag">形态升级</span></div>
+            <div class="breakdown">
+              <div class="talk">
+                <div class="card-label">【我当时怎么说】</div>
+                <blockquote>怎么样让它变成一个桌面小程序，一直在桌面上，而不是我需要打开的东西呢？</blockquote>
+              </div>
+              <div class="need">
+                <div class="card-label">【这句话真正表达了什么需求】</div>
+                <p class="body-text">你不是想“少打开浏览器”这么简单，而是想让工具变成工作环境的一部分：一直在、随手看、随时提醒。</p>
+              </div>
+              <div class="why">
+                <div class="card-label">【它为什么有用 / 为什么不够好】</div>
+                <p class="body-text">它很关键，因为它把产品从“网页原型”推向“桌面应用”。不够好的是，还没说明是否需要置顶、窗口大小、开机启动、数据保存位置。</p>
+              </div>
+              <div class="template copy-card">
+                <div class="card-label">【如果给学员，应该怎么写得更好】</div>
+                <pre class="prompt-template">我已经验证了网页原型有用。
+现在我希望把它变成一个桌面小程序：
+1. 可以双击打开
+2. 有独立小窗口
+3. 尽量可以置顶显示
+4. 数据要继续保存，不能因为打包丢失
+5. 先告诉我适合用什么方案，再一步步帮我改</pre>
+                <button class="copy-btn" type="button">复制模板</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="part5">
+        <div class="lesson-card" data-lesson="05">
+          <div class="lesson-head">
+            <div class="lesson-no">05</div>
+            <div>
+              <div class="kicker">Feedback</div>
+              <h2>我是怎么通过吐槽、截图、参考图让它变好的</h2>
+              <p class="lead">小白最容易低估“吐槽”的价值。真实的“不好看、不顺手、点不了、太挤”，就是产品迭代最重要的燃料。</p>
+            </div>
+          </div>
+
+          <div class="teaching-node">
+            <div class="node-title"><h3>关键节点：直接说 UI 不满意</h3><span class="tag">审美反馈</span></div>
+            <div class="breakdown">
+              <div class="talk">
+                <div class="card-label">【我当时怎么说】</div>
+                <blockquote>挺好的，但我对它的 UI 设计不太满意，有点太难看了。
+能不能够再小清新或者可爱一些呢？或者更有设计感一些。</blockquote>
+              </div>
+              <div class="need">
+                <div class="card-label">【这句话真正表达了什么需求】</div>
+                <p class="body-text">你在告诉 AI：功能方向可以，但视觉气质不对。你要的是每天愿意看的工作小组件，而不是冷冰冰的工程表格。</p>
+              </div>
+              <div class="why">
+                <div class="card-label">【它为什么有用 / 为什么不够好】</div>
+                <p class="body-text">有用：明确指出“不满意的是 UI”。不够好：“小清新”“可爱”“设计感”仍然抽象，AI 可能理解成很多不同风格。</p>
+              </div>
+              <div class="template copy-card">
+                <div class="card-label">【如果给学员，应该怎么写得更好】</div>
+                <pre class="prompt-template">功能方向是对的，但 UI 气质不对。
+我希望它更像【风格关键词】，不要像【不想要的感觉】。
+请优先调整：
+1. 背景颜色：____
+2. 主色：____
+3. 字体和按钮：____
+4. 卡片圆角：____
+5. 整体感觉：____
+功能先不要大改。</pre>
+                <button class="copy-btn" type="button">复制模板</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="teaching-node">
+            <div class="node-title"><h3>关键节点：用参考图约束风格</h3><span class="tag">参考图</span></div>
+            <div class="breakdown">
+              <div class="talk">
+                <div class="card-label">【我当时怎么说】</div>
+                <blockquote>根据这个 UI 帮我重新设计一下配色，然后我想要圆润一些，不要那么多方块。</blockquote>
+              </div>
+              <div class="need">
+                <div class="card-label">【这句话真正表达了什么需求】</div>
+                <p class="body-text">你不是只要“好看”，而是要让 AI 参考一个明确的视觉方向：配色柔和、形状圆润、减少硬边框。</p>
+              </div>
+              <div class="why">
+                <div class="card-label">【它为什么有用 / 为什么不够好】</div>
+                <p class="body-text">这比“高级一点”有效很多，因为参考图给了 AI 标尺。不足是还可以继续补充：哪些元素保留，哪些不要照搬。</p>
+              </div>
+              <div class="template copy-card">
+                <div class="card-label">【如果给学员，应该怎么写得更好】</div>
+                <pre class="prompt-template">请参考我给的图片调整 UI，但不要照搬内容。
+我想要：
+1. 配色接近：____
+2. 形状更圆润，减少硬方块
+3. 按钮更柔和
+4. 卡片之间留白更舒服
+5. 保留现有功能和数据，不要重做成另一个产品</pre>
+                <button class="copy-btn" type="button">复制模板</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="highlight" style="margin-top:16px;">
+            <div class="card-label">最终视觉方向</div>
+            <div class="pill-row">
+              <span class="pill">奶白色背景</span>
+              <span class="pill">雾蓝色主色</span>
+              <span class="pill">咖啡灰文字</span>
+              <span class="pill">柔和珊瑚提醒</span>
+              <span class="pill">圆角卡片</span>
+              <span class="pill">减少硬边框</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="part6">
+        <div class="lesson-card" data-lesson="06">
+          <div class="lesson-head">
+            <div class="lesson-no">06</div>
+            <div>
+              <div class="kicker">Pitfalls</div>
+              <h2>中间踩过哪些坑</h2>
+              <p class="lead">真正有教学价值的不是“一路顺利”，而是每次哪里卡住了，怎么把问题说清楚，然后让 AI 修回来。</p>
+            </div>
+          </div>
+
+          <div class="teaching-node">
+            <div class="node-title"><h3>坑 1：日期默认规则不适合所有客户</h3><span class="tag">业务规则</span></div>
+            <div class="breakdown">
+              <div class="talk">
+                <div class="card-label">【我当时怎么说】</div>
+                <blockquote>再给我加一个交片时间，要求在两个月以内。
+
+比如我是 1 月 28 日的婚礼，那 3 月 28 日就必须要交片。
+请帮我在旁边做一个小框框，标注出那种催得比较急的感觉，比如写上“3 月 28 日要交片啦”。</blockquote>
+              </div>
+              <div class="need">
+                <div class="card-label">【这句话真正表达了什么需求】</div>
+                <p class="body-text">你把行业规则讲成了产品功能：婚礼日期 + 两个月 = 交片提醒。还要求提示有“催得比较急”的感觉。</p>
+              </div>
+              <div class="why">
+                <div class="card-label">【它为什么有用 / 为什么不够好】</div>
+                <p class="body-text">这条非常好，因为有例子。但默认两个月不能覆盖所有合同情况，所以后面必须允许手动改日期。</p>
+              </div>
+              <div class="template copy-card">
+                <div class="card-label">【如果给学员，应该怎么写得更好】</div>
+                <pre class="prompt-template">请给每个项目增加【截止日期提醒】。
+默认规则是：【起始日期】+【时间周期】。
+示例：【1 月 28 日婚礼】→【3 月 28 日要交片啦】。
+提醒样式要明显但不刺眼。
+同时请预留手动修改入口，因为现实中有些项目周期不同。</pre>
+                <button class="copy-btn" type="button">复制模板</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="teaching-node">
+            <div class="node-title"><h3>坑 2：日期点击后像卡住</h3><span class="tag">交互问题</span></div>
+            <div class="breakdown">
+              <div class="talk">
+                <div class="card-label">【我当时怎么说】</div>
+                <blockquote>这个交片日期能不能帮我修改一下，变成可修改的时间？
+因为有些人不是两个月。
+
+不对不对，点不了。我点了这个日期之后，它就卡住了，是不是有什么问题？</blockquote>
+              </div>
+              <div class="need">
+                <div class="card-label">【这句话真正表达了什么需求】</div>
+                <p class="body-text">你发现“功能有了，但交互不可用”。真实需求是：日期要能改，而且修改方式不能打断使用，也不能被置顶窗口影响。</p>
+              </div>
+              <div class="why">
+                <div class="card-label">【它为什么有用 / 为什么不够好】</div>
+                <p class="body-text">“点不了”有用，但还可以更具体：点了哪里、出现什么、卡在哪一步。越具体，AI 越容易定位问题。</p>
+              </div>
+              <div class="template copy-card">
+                <div class="card-label">【如果给学员，应该怎么写得更好】</div>
+                <pre class="prompt-template">这里有一个交互 bug：
+我点击【具体按钮 / 日期框】之后，出现了【具体现象】。
+我预期应该是【想要的结果】，但现在变成【实际问题】。
+请不要清空数据，优先修复这个交互问题。
+如果系统弹窗不稳定，请改成页面内部编辑区域。</pre>
+                <button class="copy-btn" type="button">复制模板</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="teaching-node">
+            <div class="node-title"><h3>坑 3：列表变长后没有滚动</h3><span class="tag">可用性</span></div>
+            <div class="breakdown">
+              <div class="talk">
+                <div class="card-label">【我当时怎么说】</div>
+                <blockquote>不行啊，没有滚轮。我需要一个滚轮，这样才能看到下面的列表。
+然后我希望按时间顺序进行排版。</blockquote>
+              </div>
+              <div class="need">
+                <div class="card-label">【这句话真正表达了什么需求】</div>
+                <p class="body-text">你要解决的是项目数量变多后的浏览问题：要能看完整列表，也要按时间先后快速找到更急的项目。</p>
+              </div>
+              <div class="why">
+                <div class="card-label">【它为什么有用 / 为什么不够好】</div>
+                <p class="body-text">这条反馈直接、有效。不足是“按时间”还需要定义：按婚礼日期、交片日期，还是创建时间？后面可以更精确。</p>
+              </div>
+              <div class="template copy-card">
+                <div class="card-label">【如果给学员，应该怎么写得更好】</div>
+                <pre class="prompt-template">现在项目列表超过窗口高度后看不到下面内容。
+请增加：
+1. 列表区域滚动条
+2. 支持鼠标滚轮 / 触控板滚动
+3. 默认按【交片日期 / 项目日期】从近到远排序
+4. 没有日期的项目放在最后
+不要影响已有项目数据。</pre>
+                <button class="copy-btn" type="button">复制模板</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pitfall" style="margin-top:16px;">
+            <div class="card-label">踩坑总提醒</div>
+            <p class="body-text">置顶小窗口里，尽量少用系统弹窗；小窗口里，文字越短越好；自动规则必须允许人工覆盖；更新功能时一定要保护旧数据。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="part7">
+        <div class="lesson-card" data-lesson="07">
+          <div class="lesson-head">
+            <div class="lesson-no">07</div>
+            <div>
+              <div class="kicker">Useful Prompts</div>
+              <h2>哪些指令特别有用</h2>
+              <p class="lead">有效指令有一个共同点：它不只是表达愿望，而是提供了 AI 可以执行的判断标准。</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>指令类型</th>
+                  <th>真实原话</th>
+                  <th>为什么有效</th>
+                  <th>可迁移写法</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>身份 + 场景</td>
+                  <td>我是一个婚礼摄影师，我需要你帮我提升一下工作流。</td>
+                  <td>让 AI 不做泛用待办，而是进入婚礼摄影场景。</td>
+                  <td>我是一个____，我的工作流里最容易乱的是____。</td>
+                </tr>
+                <tr>
+                  <td>桌面化</td>
+                  <td>怎么样让它变成一个桌面小程序，一直在桌面上？</td>
+                  <td>改变产品形态，从网页原型走向长期使用。</td>
+                  <td>我已经验证原型有用，现在希望它变成____形态。</td>
+                </tr>
+                <tr>
+                  <td>视觉反馈</td>
+                  <td>UI 有点太难看了，能不能小清新或者可爱一些？</td>
+                  <td>明确告诉 AI：功能不是问题，问题是视觉气质。</td>
+                  <td>功能方向对，但风格不对。请改成____，不要____。</td>
+                </tr>
+                <tr>
+                  <td>参考图</td>
+                  <td>根据这个 UI 重新设计配色，圆润一些，不要那么多方块。</td>
+                  <td>把抽象审美变成可参考的视觉标准。</td>
+                  <td>参考这张图的____，但保留现有功能。</td>
+                </tr>
+                <tr>
+                  <td>行业细节</td>
+                  <td>把“已删底片”细化成：主机已删、副机已删。</td>
+                  <td>让工具从普通待办变成垂直行业工具。</td>
+                  <td>这个状态还要细分成____和____，因为真实工作里它们可能不同步。</td>
+                </tr>
+                <tr>
+                  <td>排序逻辑</td>
+                  <td>如果说是紧急，能不能把紧急的置顶到最上面呀？</td>
+                  <td>把用户真正关心的优先级补进系统规则。</td>
+                  <td>请让____永远优先显示，然后再按____排序。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="teaching-node">
+            <div class="node-title"><h3>关键节点：真实工作流筛选</h3><span class="tag">产品逻辑</span></div>
+            <div class="breakdown">
+              <div class="talk">
+                <div class="card-label">【我当时怎么说】</div>
+                <blockquote>我想加一个工作进度的筛选功能，具体包括以下三个维度：
+
+1. 底片状态：未删底片、已删底片
+2. 胶片修图：已修图（分为有胶片、没胶片）
+3. 精修进度：精修已完成、精修未完成</blockquote>
+              </div>
+              <div class="need">
+                <div class="card-label">【这句话真正表达了什么需求】</div>
+                <p class="body-text">你想从一长串项目里快速找出某类项目：今天要删底片的、胶片还没修的、精修还没完成的。</p>
+              </div>
+              <div class="why">
+                <div class="card-label">【它为什么有用 / 为什么不够好】</div>
+                <p class="body-text">它非常有效，因为三个维度都来自真实工作。后面还可以继续补：筛选是单选还是多选？筛选后是否记住上次选择？</p>
+              </div>
+              <div class="template copy-card">
+                <div class="card-label">【如果给学员，应该怎么写得更好】</div>
+                <pre class="prompt-template">请给工具增加筛选功能。
+筛选维度包括：
+1. 【维度 A】：【选项 1 / 选项 2】
+2. 【维度 B】：【选项 1 / 选项 2 / 选项 3】
+3. 【维度 C】：【选项 1 / 选项 2】
+筛选的目标是：让我快速找到【某类需要处理的对象】。
+请保证筛选不会改变原始数据，只影响当前显示。</pre>
+                <button class="copy-btn" type="button">复制模板</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="part8">
+        <div class="lesson-card" data-lesson="08">
+          <div class="lesson-head">
+            <div class="lesson-no">08</div>
+            <div>
+              <div class="kicker">Weak Prompts</div>
+              <h2>哪些指令没那么有用</h2>
+              <p class="lead">不是所有真实反馈都需要“高级”。但是反馈越具体，AI 修得越快；反馈越抽象，AI 越容易猜偏。</p>
+            </div>
+          </div>
+
+          <div class="compare">
+            <div class="compare-card bad">
+              <h4>抽象：做得好看一点</h4>
+              <p class="body-text">AI 不知道你说的“好看”是极简、可爱、商务、复古，还是苹果风。</p>
+            </div>
+            <div class="compare-card good">
+              <h4>具体：奶白底、雾蓝主色、圆角多一点</h4>
+              <p class="body-text">这会给 AI 明确的配色、形状和边界，执行成功率更高。</p>
+            </div>
+          </div>
+
+          <div class="compare">
+            <div class="compare-card bad">
+              <h4>笼统：点不了</h4>
+              <p class="body-text">这有用，但 AI 还不知道你点的是哪里、出现了什么、卡在什么状态。</p>
+            </div>
+            <div class="compare-card good">
+              <h4>具体：点粉色日期框后弹窗卡住</h4>
+              <p class="body-text">它指出了入口、现象、预期，更接近一个可修复的 bug 报告。</p>
+            </div>
+          </div>
+
+          <div class="compare">
+            <div class="compare-card bad">
+              <h4>太早：一上来就打包安装包</h4>
+              <p class="body-text">功能还没稳定就打包，后面每改一次都要重新打包，很浪费。</p>
+            </div>
+            <div class="compare-card good">
+              <h4>更稳：先原型，再可用，再打包</h4>
+              <p class="body-text">先确认功能有用、UI 顺眼、数据不丢，再把它变成别人能安装的产品。</p>
+            </div>
+          </div>
+
+          <div class="teaching-node">
+            <div class="node-title"><h3>关键节点：数据保护要变成固定要求</h3><span class="tag">安全更新</span></div>
+            <div class="breakdown">
+              <div class="talk">
+                <div class="card-label">【我当时怎么说】</div>
+                <blockquote>请保留我已有项目数据，不要清空。</blockquote>
+              </div>
+              <div class="need">
+                <div class="card-label">【这句话真正表达了什么需求】</div>
+                <p class="body-text">你真正担心的是：每次升级功能，会不会把之前录入的项目、勾选状态、日期都弄没。</p>
+              </div>
+              <div class="why">
+                <div class="card-label">【它为什么有用 / 为什么不够好】</div>
+                <p class="body-text">这句话很有用，而且应该成为每次改代码前的固定要求。不足是还可以让 AI 先说明会改哪些文件、是否涉及数据结构迁移。</p>
+              </div>
+              <div class="template copy-card">
+                <div class="card-label">【如果给学员，应该怎么写得更好】</div>
+                <pre class="prompt-template">在修改之前，请先注意：
+1. 保留我已有数据，不要清空项目
+2. 如果要改数据结构，请写兼容旧数据的迁移逻辑
+3. 修改完成后，请说明旧数据会如何被保留
+4. 不要为了新功能重置整个应用</pre>
+                <button class="copy-btn" type="button">复制模板</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="part9">
+        <div class="lesson-card" data-lesson="09">
+          <div class="lesson-head">
+            <div class="lesson-no">09</div>
+            <div>
+              <div class="kicker">Workflow</div>
+              <h2>小白可以复制的完整流程</h2>
+              <p class="lead">你不需要会编程才能开始。你需要的是把工作流程讲清楚，并且愿意在使用中持续反馈。</p>
+            </div>
+          </div>
+
+          <div class="route">
+            <div class="route-item"><div><strong>说清楚身份</strong><span>我是一个____，我每天最麻烦的问题是____。</span></div></div>
+            <div class="route-item"><div><strong>说清楚场景</strong><span>我希望它放在____，用来提醒 / 记录 / 筛选____。</span></div></div>
+            <div class="route-item"><div><strong>列出最核心的 3 个状态</strong><span>它至少要记录：状态 A、状态 B、状态 C。</span></div></div>
+            <div class="route-item"><div><strong>先做最小版本</strong><span>先不用复杂，帮我做一个能用的最小版本。</span></div></div>
+            <div class="route-item"><div><strong>试用后反馈</strong><span>这个地方不好用，因为____。我希望它改成____。</span></div></div>
+            <div class="route-item"><div><strong>补真实业务逻辑</strong><span>加入截止日期、优先级、筛选、排序、统计、数据保护。</span></div></div>
+            <div class="route-item"><div><strong>稳定后再打包</strong><span>现在功能稳定了，请帮我打包成别人也能安装的版本。</span></div></div>
+          </div>
+
+          <div class="teaching-node">
+            <div class="node-title"><h3>关键节点：从“自己用”到“别人也能用”</h3><span class="tag">产品化</span></div>
+            <div class="breakdown">
+              <div class="talk">
+                <div class="card-label">【我当时怎么说】</div>
+                <blockquote>如果我想把这个小组件发给别人用，该怎么办呢？
+
+你可以帮我用第一种方法把它变成一个安装包，就可以发给别人使用。</blockquote>
+              </div>
+              <div class="need">
+                <div class="card-label">【这句话真正表达了什么需求】</div>
+                <p class="body-text">你已经不只是自用，而是想交付给别人。对方最好不用配置环境，直接安装、打开、使用。</p>
+              </div>
+              <div class="why">
+                <div class="card-label">【它为什么有用 / 为什么不够好】</div>
+                <p class="body-text">它推动工具进入产品化。但打包前要先确认：功能稳定、数据保存、版本更新方式、安装说明、适用系统。</p>
+              </div>
+              <div class="template copy-card">
+                <div class="card-label">【如果给学员，应该怎么写得更好】</div>
+                <pre class="prompt-template">现在这个工具已经基本稳定，我想发给别人使用。
+请帮我规划打包方案：
+1. 目标系统是【Mac / Windows / 网页】
+2. 对方最好不需要安装开发环境
+3. 数据要保存在本地
+4. 请生成安装说明
+5. 如果需要打包成安装包，请告诉我完整步骤和注意事项</pre>
+                <button class="copy-btn" type="button">复制模板</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="part10">
+        <div class="lesson-card" data-lesson="10">
+          <div class="lesson-head">
+            <div class="lesson-no">10</div>
+            <div>
+              <div class="kicker">Prompt Library</div>
+              <h2>可直接复用的 Prompt 模板库</h2>
+              <p class="lead">下面这些模板可以直接复制给 AI。把方括号里的内容换成你的行业、项目和真实问题。</p>
+            </div>
+          </div>
+
+          <div class="template-library">
+            <div class="template-row copy-card">
+              <h3>1. 从痛点开始做工具</h3>
+              <pre class="prompt-template">我是一个【身份】，我每天最麻烦的问题是【具体痛点】。
+我希望做一个【工具形态】，放在【使用场景】，帮我提醒 / 记录 / 筛选【对象】。
+第一版先不要复杂，只要能解决最核心问题。</pre>
+              <button class="copy-btn" type="button">复制模板</button>
+            </div>
+
+            <div class="template-row copy-card">
+              <h3>2. 定义最小可用版本</h3>
+              <pre class="prompt-template">请先帮我做一个最小可用版本，功能包括：
+1. 可以添加【项目】
+2. 可以记录【状态 A】
+3. 可以记录【状态 B】
+4. 可以筛选 / 查看未完成项目
+5. 数据自动保存，刷新后不要丢失
+先不要做登录、多人协作、复杂后台。</pre>
+              <button class="copy-btn" type="button">复制模板</button>
+            </div>
+
+            <div class="template-row copy-card">
+              <h3>3. UI 风格修改</h3>
+              <pre class="prompt-template">功能方向是对的，但 UI 不够符合我的期待。
+请把它改成【风格关键词】，具体要求：
+1. 背景：____
+2. 主色：____
+3. 按钮：____
+4. 卡片：更圆润 / 更轻盈 / 留白更多
+5. 不要：____
+请保留原有功能和数据。</pre>
+              <button class="copy-btn" type="button">复制模板</button>
+            </div>
+
+            <div class="template-row copy-card">
+              <h3>4. 用参考图改设计</h3>
+              <pre class="prompt-template">请参考我给的图片调整这个工具的视觉风格。
+请重点学习图片里的【配色 / 圆角 / 卡片感 / 留白 / 按钮风格】。
+不要照搬图片内容，也不要删除现有功能。
+修改后请保持手机和电脑都能正常查看。</pre>
+              <button class="copy-btn" type="button">复制模板</button>
+            </div>
+
+            <div class="template-row copy-card">
+              <h3>5. 增加真实业务筛选</h3>
+              <pre class="prompt-template">请增加筛选功能，筛选维度包括：
+1. 【维度 A】：全部 / ____ / ____
+2. 【维度 B】：全部 / ____ / ____
+3. 【维度 C】：全部 / ____ / ____
+筛选只是改变显示结果，不要改变原始数据。
+请让筛选按钮清楚易懂，适合小白使用。</pre>
+              <button class="copy-btn" type="button">复制模板</button>
+            </div>
+
+            <div class="template-row copy-card">
+              <h3>6. 反馈 bug</h3>
+              <pre class="prompt-template">我发现一个 bug：
+我点击【位置 / 按钮】之后，出现【实际现象】。
+我原本期待它应该【预期结果】。
+请优先修复这个问题，不要改动其他已经正常的功能。
+请保留已有数据，不要清空。</pre>
+              <button class="copy-btn" type="button">复制模板</button>
+            </div>
+
+            <div class="template-row copy-card">
+              <h3>7. 做排序和优先级</h3>
+              <pre class="prompt-template">请给项目增加排序逻辑：
+1. 【紧急 / 高优先级】永远置顶
+2. 其他项目按【日期】从近到远排序
+3. 没有日期的项目放到最后
+4. 已完成项目可以隐藏
+请在界面上放一个清楚的排序按钮。</pre>
+              <button class="copy-btn" type="button">复制模板</button>
+            </div>
+
+            <div class="template-row copy-card">
+              <h3>8. 保护旧数据</h3>
+              <pre class="prompt-template">这次修改涉及功能升级，请特别注意数据兼容：
+1. 不要清空我已有项目
+2. 如果新增字段，请给旧项目设置合理默认值
+3. 如果拆分旧字段，请写迁移逻辑
+4. 修改后请说明旧数据如何被保留</pre>
+              <button class="copy-btn" type="button">复制模板</button>
+            </div>
+
+            <div class="template-row copy-card">
+              <h3>9. 打包给别人用</h3>
+              <pre class="prompt-template">现在工具已经稳定，我想发给别人使用。
+请帮我把它整理成可分发版本：
+1. 目标平台是【Mac / Windows / 网页】
+2. 使用者不懂技术，也能打开
+3. 请生成安装 / 使用说明
+4. 请检查数据保存是否可靠
+5. 请提醒我发布前还需要测试哪些地方</pre>
+              <button class="copy-btn" type="button">复制模板</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="part11">
+        <div class="lesson-card" data-lesson="11">
+          <div class="lesson-head">
+            <div class="lesson-no">11</div>
+            <div>
+              <div class="kicker">Productize</div>
+              <h2>如何把这个过程变成课程 / 产品 / 案例</h2>
+              <p class="lead">这个案例最适合讲给小白的地方，不是“我做了一个多厉害的软件”，而是“我怎么一步步把工作痛点拆给 AI”。</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="mini-card">
+              <h3>可以包装成工具</h3>
+              <p>婚礼摄影项目管理小组件：桌面置顶、自动交片提醒、底片 / 胶片 / 精修进度、紧急置顶。</p>
+            </div>
+            <div class="mini-card">
+              <h3>可以包装成工作室方案</h3>
+              <p>修图工作室内部追踪工具：看哪些项目还没删底片、哪些还在修图、哪些快到交片时间。</p>
+            </div>
+            <div class="mini-card">
+              <h3>可以包装成课程赠品</h3>
+              <p>买婚礼摄影工作流课程，赠送桌面项目管理小组件，同时讲清楚它是怎么做出来的。</p>
+            </div>
+          </div>
+
+          <div class="teaching-node">
+            <div class="node-title"><h3>关键节点：把个人经验变成可教学案例</h3><span class="tag">课程化</span></div>
+            <div class="breakdown">
+              <div class="talk">
+                <div class="card-label">【我当时怎么说】</div>
+                <blockquote>我不是学编程做了一个软件，而是把自己每天工作里最烦的一件事，拆成一步步可以让 AI 执行的小需求，最后做成了一个可以安装、可以发给别人用的小产品。</blockquote>
+              </div>
+              <div class="need">
+                <div class="card-label">【这句话真正表达了什么需求】</div>
+                <p class="body-text">你想讲的不是技术炫耀，而是普通人也能复制的方法：发现痛点、说清需求、做原型、给反馈、产品化。</p>
+              </div>
+              <div class="why">
+                <div class="card-label">【它为什么有用 / 为什么不够好】</div>
+                <p class="body-text">它非常适合做课程主线。但如果要卖课，还要补：学员练习、可复制模板、常见错误、课后作业和交付成果。</p>
+              </div>
+              <div class="template copy-card">
+                <div class="card-label">【如果给学员，应该怎么写得更好】</div>
+                <pre class="prompt-template">请把我的项目复盘整理成一个小白课程案例。
+课程不要讲成技术说明书，而要讲清楚：
+1. 痛点从哪里来
+2. 第一条指令怎么写
+3. AI 第一版为什么不完美
+4. 我如何用反馈让它变好
+5. 学员可以复制什么流程
+6. 最后如何变成产品 / 案例 / 赠品</pre>
+                <button class="copy-btn" type="button">复制模板</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="final-note" style="margin-top:18px;">
+            <h2 style="margin-bottom:12px;">最后一页总结</h2>
+            <p>这个项目最值得学的，不是“做了一个小程序”，而是它完整展示了普通人做 AI 产品的真实路径：</p>
+            <p><span class="inline-highlight">先从真实问题开始，不急着做大系统；先做能用，再做舒服，再做漂亮，再做可分发。</span></p>
+            <p>每一次修改都来自真实使用里的不顺手：看不清、不好看、点不了、太挤、没滚动、日期不能改、规则不够真实。小白真正要练的能力，就是把这些不顺手说清楚。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">已复制模板</div>
+
+  <script>
+    (function () {
+      const progressBar = document.getElementById('progressBar');
+      const toast = document.getElementById('toast');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = Array.from(document.querySelectorAll('header[id], section[id]'));
+
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+      }
+
+      function showToast(text) {
+        toast.textContent = text || '已复制模板';
+        toast.classList.add('show');
+        window.clearTimeout(showToast._timer);
+        showToast._timer = window.setTimeout(() => toast.classList.remove('show'), 1500);
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('已复制模板');
+        } catch (err) {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          textarea.remove();
+          showToast('已复制模板');
+        }
+      }
+
+      document.querySelectorAll('.copy-card .copy-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+          const card = button.closest('.copy-card');
+          const pre = card ? card.querySelector('.prompt-template') : null;
+          if (pre) copyText(pre.innerText.trim());
+        });
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        const id = visible.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: [0.05, 0.2, 0.6] });
+
+      sections.forEach(section => observer.observe(section));
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+    })();
+  </script>
+</body>
+</html>
